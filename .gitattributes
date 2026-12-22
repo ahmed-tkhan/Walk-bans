@@ -1,0 +1,12 @@
+# EasyEDA Pro project files are record streams. Never rewrite their line endings.
+*.eprj3  -text
+*.esch2  -text
+*.epcb2  -text
+*.epan2  -text
+*.ecfg   -text
+*.evar   -text
+*.gbr    -text
+*.drl    -text
+*.zip    binary
+*.pdf    binary
+*.png    binary
