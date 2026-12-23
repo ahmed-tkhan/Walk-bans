@@ -13,6 +13,7 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | PCB | Routed and labelled. EasyEDA's design rule check passes with no errors, and the exported copper matches the schematic. Pictures: [top](designs/pack-board/evidence/pcb/board-top.png), [bottom](designs/pack-board/evidence/pcb/board-bottom.png), [copper layers](designs/pack-board/evidence/pcb/layers.png), [part numbers](designs/pack-board/evidence/pcb/parts.png) |
 | Design checks | [221 rows](research/pack-board/checks.md). 56 are open and need a person or JLCPCB: the [picture guide](designs/pack-board/eye-check.md) shows what to look at |
 | Production files | [Ready to upload](designs/pack-board/production/), after the steps listed there |
+| Pi setup | [Overlay and mixer settings](software/pack-board/README.md) for sound, current monitor, button and switches. Checked against the netlist, never run |
 | Tested on hardware | No. The [bring-up notes](designs/pack-board/bring-up.md) say how to start |
 | Ordered | No |
 
@@ -32,6 +33,7 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | [designs/pack-board/eye-check.md](designs/pack-board/eye-check.md) | What a person still has to look at, with close-ups. [eye_pictures.py](designs/pack-board/eye_pictures.py) draws them |
 | [designs/pack-board/bring-up.md](designs/pack-board/bring-up.md) | First power-up and tests, step by step |
 | [designs/pack-board/production/](designs/pack-board/production/) | Gerbers, parts list, part positions and order settings. [assembly.py](designs/pack-board/assembly.py) makes the two parts files |
+| [software/pack-board/](software/pack-board/) | Device tree overlay for the Pi, mixer settings, and a check against the netlist |
 | [designs/pack-board/evidence/](designs/pack-board/evidence/) | Check results, page images and board pictures |
 | [New Project_2026-12-22_18-10-27/](New%20Project_2026-12-22_18-10-27/) | The EasyEDA Pro project. Open the `.eprj3` file |
 

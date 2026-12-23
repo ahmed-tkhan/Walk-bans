@@ -1,0 +1,140 @@
+// Device tree overlay for the Walk-bans pack board, revision A, on a Raspberry Pi Zero 2 W.
+// Sound card, current monitor, button, lights and power switches.
+// Not tested on hardware. check_overlay.py compares it with the board's netlist.
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2835";
+
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			pack_3v3a: pack-3v3a {			// U4
+				compatible = "regulator-fixed";
+				regulator-name = "pack-3v3a";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-always-on;
+			};
+
+			pack_1v8: pack-1v8 {			// U5
+				compatible = "regulator-fixed";
+				regulator-name = "pack-1v8";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-always-on;
+			};
+
+			pack-keys {
+				compatible = "gpio-keys";
+
+				button {			// SW1, pull-up and debounce are on the board
+					label = "pack button";
+					gpios = <&gpio 27 1>;	// 1 = active low
+					linux,code = <148>;	// KEY_PROG1
+				};
+			};
+
+			// Everything the Pi switches shows up under /sys/class/leds, off at start.
+			pack-outputs {
+				compatible = "gpio-leds";
+
+				status {			// LED5
+					label = "pack:status";
+					gpios = <&gpio 24 0>;
+					default-state = "off";
+				};
+
+				beacon {			// BZ1, LED3, LED4
+					label = "pack:beacon";
+					gpios = <&gpio 17 0>;
+					default-state = "off";
+				};
+
+				camera {			// U2
+					label = "pack:camera";
+					gpios = <&gpio 22 0>;
+					default-state = "off";
+				};
+
+				amplifiers {			// U7, U8
+					label = "pack:amplifiers";
+					gpios = <&gpio 16 0>;
+					default-state = "off";
+				};
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&i2c1>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+
+			pack_codec: codec@18 {			// U6
+				compatible = "ti,tlv320aic3104";
+				reg = <0x18>;
+				#sound-dai-cells = <0>;
+				reset-gpios = <&gpio 26 1>;	// 1 = active low
+				ai3x-micbias-vg = <2>;		// 1 = 2.0 V, 2 = 2.5 V, 3 = 3.3 V
+				AVDD-supply = <&pack_3v3a>;
+				DRVDD-supply = <&pack_3v3a>;
+				DVDD-supply = <&pack_1v8>;
+				IOVDD-supply = <&vdd_3v3_reg>;
+			};
+
+			current-monitor@40 {			// U1
+				compatible = "ti,ina219";
+				reg = <0x40>;
+				shunt-resistor = <10000>;	// R3 in micro-ohms
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <&i2s_clk_consumer>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@3 {
+		target = <&sound>;
+		__overlay__ {
+			compatible = "simple-audio-card";
+			status = "okay";
+
+			simple-audio-card,name = "WalkBansPack";
+			simple-audio-card,format = "i2s";
+			simple-audio-card,bitclock-master = <&pack_dai>;	// the codec makes both clocks
+			simple-audio-card,frame-master = <&pack_dai>;
+
+			simple-audio-card,widgets =
+				"Microphone", "Head Microphones",
+				"Speaker", "Transducers";
+			simple-audio-card,routing =		// each pair is: to, from
+				"Head Microphones", "Mic Bias",
+				"LINE1L", "Head Microphones",
+				"LINE1R", "Head Microphones",
+				"Transducers", "LLOUT",
+				"Transducers", "RLOUT";
+
+			simple-audio-card,cpu {
+				sound-dai = <&i2s_clk_consumer>;
+			};
+
+			pack_dai: simple-audio-card,codec {
+				sound-dai = <&pack_codec>;
+				system-clock-frequency = <12288000>;	// X1
+			};
+		};
+	};
+
+	__overrides__ {
+		micbias = <&pack_codec>,"ai3x-micbias-vg:0";
+	};
+};

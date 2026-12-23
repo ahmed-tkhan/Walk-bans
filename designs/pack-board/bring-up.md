@@ -106,7 +106,7 @@ Then try the real power bank. The board has 273 µF behind the connector, more t
 
 ## 6. One block at a time
 
-The commands are for Raspberry Pi OS with I2C turned on and `i2c-tools` installed. `pinctrl` sets a pin by hand, which is enough for these tests.
+The commands are for Raspberry Pi OS with I2C turned on and `i2c-tools` installed. `pinctrl` sets a pin by hand, which is enough for these tests. Do them before installing the [overlay](../../software/pack-board/README.md): once its drivers hold the chips, `i2cdetect` shows `UU` instead of 18 and 40.
 
 | Block | Do | Expect | Seen |
 | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ The commands are for Raspberry Pi OS with I2C turned on and `i2c-tools` installe
 
 ## 8. Audio
 
-Use **8 Ω** loads only. Below 6.4 Ω the amplifiers are outside their rating.
+Install the [overlay and set the mixer](../../software/pack-board/README.md) first. Use **8 Ω** loads only. Below 6.4 Ω the amplifiers are outside their rating.
 
 | Check | Expect | Seen |
 | --- | --- | --- |
