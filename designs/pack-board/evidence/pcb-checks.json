@@ -27,8 +27,8 @@
   "pad differences": 0
  },
  "check_copper.py": {
-  "tracks": 1430,
-  "vias": 384,
+  "tracks": 1526,
+  "vias": 390,
   "nets joined": "111 of 111, plus 2 plane nets",
   "problems": 0
  },
@@ -44,7 +44,7 @@
  "check_netlist.py on the bare-board test file": {
   "pins": 553,
   "test points": 17,
-  "vias": 389,
+  "vias": 395,
   "differences": 0
  },
  "review_layout.py": {
@@ -52,7 +52,7 @@
   "report": "layout-review.txt"
  },
  "check_gerbers.py on the production files": {
-  "plated holes": 440,
+  "plated holes": 446,
   "narrowest copper ring, mm": 0.15,
   "pads found in the copper": 726,
   "nets joined": "113 of 113",

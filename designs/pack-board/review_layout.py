@@ -23,7 +23,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from shapely import contains_xy
+from shapely import clip_by_rect, contains_xy, line_merge, prepare
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -173,39 +173,59 @@ def tracks(folder, routes, copper):
     return r
 
 
-def corner_angle(piece, spot):
+def corner_angle(piece, rings, spot):
     """The sharpest bare corner of a copper piece near a spot, from its edges 0.1 mm to either side."""
     sharpest = 180
-    for ring in [piece.exterior, *piece.interiors]:
-        line = LineString(ring.coords)
-        near = line.intersection(spot.buffer(0.03))
-        for part in getattr(near, "geoms", [near]):
-            if part.geom_type != "LineString" or part.length < 0.02:
-                continue
-            for k in range(int(part.length / 0.01) + 1):
-                q = part.interpolate(k * 0.01)
-                at = line.project(q)
-                a, b = (line.interpolate((at + d) % line.length) for d in (-0.1, 0.1))
-                if not piece.contains(Point((a.x + b.x) / 2, (a.y + b.y) / 2)):
-                    u, v = (a.x - q.x, a.y - q.y), (b.x - q.x, b.y - q.y)
-                    c = (u[0] * v[0] + u[1] * v[1]) / max(1e-9, math.hypot(*u) * math.hypot(*v))
-                    sharpest = min(sharpest, math.degrees(math.acos(max(-1, min(1, c)))))
+    tree, lines = rings
+    close, around = spot.buffer(0.03), spot.buffer(0.25)
+    for i in tree.query(close, predicate="intersects"):
+        local = lines[int(i)].intersection(around)
+        local = line_merge(local) if local.geom_type == "MultiLineString" else local
+        for line in getattr(local, "geoms", [local]):
+            near = line.intersection(close)
+            for part in getattr(near, "geoms", [near]):
+                if part.geom_type != "LineString" or part.length < 0.02:
+                    continue
+                for k in range(int(part.length / 0.01) + 1):
+                    q = part.interpolate(k * 0.01)
+                    at = line.project(q)
+                    a, b = ((line.interpolate((at + d) % line.length) if line.is_ring else line.interpolate(max(0, at + d))) for d in (-0.1, 0.1))
+                    if not contains_xy(piece, (a.x + b.x) / 2, (a.y + b.y) / 2):
+                        u, v = (a.x - q.x, a.y - q.y), (b.x - q.x, b.y - q.y)
+                        c = (u[0] * v[0] + u[1] * v[1]) / max(1e-9, math.hypot(*u) * math.hypot(*v))
+                        sharpest = min(sharpest, math.degrees(math.acos(max(-1, min(1, c)))))
     return sharpest
 
 
 def corners(folder, routes, copper):
     r = Report("Corners in the copper")
     r.note("Bare corners and slots between edges of one net, where etchant can sit. Found by filling every gap under 0.2 mm.")
+    r.note("Drawn copper is tracks, pads and vias. Poured edges are the ones EasyEDA makes round pads, spokes and other nets.")
     for l in cc.ALL:
-        angles = []
-        for piece in (p for _, s in copper[l] for p in polygons(s)):
+        items = [(net, line.buffer(w / 2)) for net, layer, w, line in lines_of(routes) if layer == l]
+        items += [(v[0], Point(v[1], v[2]).buffer(v[3] / 2)) for v in routes["vias"]]
+        items += [(cc.net_of(ref, p[0]), shape_of(p)) for ref in layout.PLACE for p in layout.pads(ref) if l == 1 or p[7]]
+        items += [(net, Point(x, y).buffer(layout.TEST_PAD / 2)) for net, x, y, _ in layout.TEST.values() if l == 1]
+        tree = STRtree([shape for _, shape in items])
+        drawn, poured, holes = [], [], 0
+        for net, piece in ((net, p) for net, s in copper[l] for p in polygons(s)):
+            prepare(piece)
+            lines = [LineString(ring.coords) for ring in [piece.exterior, *piece.interiors]]
+            holes += sum(Polygon(ring).area < 0.01 for ring in piece.interiors)
+            rings = STRtree(lines), lines
             for spot in polygons(piece.buffer(0.1, quad_segs=12).buffer(-0.1005, quad_segs=12).difference(piece)):
-                if spot.area >= 0.0045:                     # a 60 degree corner leaves 0.007, a right angle 0.002
-                    angles.append(corner_angle(piece, spot))
-        r.row("L%d sharpest" % l, "%.0f degrees" % min(angles) if angles else "none", "60 degrees", not angles or min(angles) >= 60)
-        if angles:
-            r.note("under 75 degrees: %d, 75 to 90: %d" % (sum(a < 75 for a in angles), sum(75 <= a < 90 for a in angles)))
-    r.note("What is left from 60 to 90 degrees is mostly the pour's own corners at pad reliefs.")
+                angle = corner_angle(piece, rings, spot) if spot.area >= 0.0015 else 180    # a right angle leaves 0.002
+                if angle < 89.5:
+                    edge = clip_by_rect(piece, *spot.buffer(0.02).bounds).intersection(spot.buffer(0.015))
+                    own = [items[int(k)][1] for k in tree.query(spot.buffer(0.02), predicate="intersects") if items[int(k)][0] == net]
+                    bare = edge.difference(unary_union(own).buffer(0.004)).area if own else edge.area
+                    (poured if bare > 0.15 * edge.area else drawn).append((angle, spot.centroid.x, spot.centroid.y))
+        if l in (1, 4):
+            r.row("L%d drawn corners under 90 degrees" % l, "%d%s" % (len(drawn), ", sharpest %.0f at (%.1f, %.1f)" % min(drawn) if drawn else ""), "0", not drawn)
+        r.row("L%d sharpest poured corner" % l, "%.0f degrees at (%.1f, %.1f)" % min(poured) if poured else "none under 90 degrees", "60 degrees", not poured or min(poured)[0] >= 60)
+        if poured:
+            r.note("poured corners under 90 degrees: %d, of them under 75: %d" % (len(poured), sum(a[0] < 75 for a in poured)))
+        r.row("L%d pinholes, under 0.1 x 0.1 mm" % l, "%d" % holes, "0", not holes)
     return r
 
 
