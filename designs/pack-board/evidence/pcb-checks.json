@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-22",
+ "editor": "EasyEDA Pro 4.1.128",
+ "rules_mm": {
+  "copper to copper": 0.15,
+  "copper to pour": 0.2,
+  "copper to board edge": 0.5,
+  "hole to copper": 0.25,
+  "hole to hole": 0.5,
+  "narrowest track": {
+   "default": 0.127,
+   "RAILS class": 0.2,
+   "POWER class": 0.2
+  },
+  "via": "0.6 pad, 0.3 hole"
+ },
+ "rule changed during routing": "POWER class minimum lowered from 0.3 to 0.2 mm: current-sense taps and the necks between header pins are narrower than 0.3 mm",
+ "design rule check": {
+  "state": "passed",
+  "errors": 0,
+  "rules that could not run": 0
+ },
+ "board read back against the design": {
+  "tracks and vias": "equal to routes.json",
+  "pads compared with spec.py": 556,
+  "pad differences": 0
+ },
+ "check_copper.py": {
+  "tracks": 1418,
+  "vias": 321,
+  "nets joined": "111 of 111, plus 2 plane nets",
+  "problems": 0
+ }
+}

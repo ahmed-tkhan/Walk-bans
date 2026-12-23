@@ -202,7 +202,7 @@ _hdr.update({
     38: "I2S_DOUT", 40: "I2S_DIN",           # GPIO20 (codec to Pi), GPIO21 (Pi to codec)
     36: "AMP_EN", 37: "CODEC_RST_N",         # GPIO16, GPIO26
 })
-part("J2", "C5124634", "2x20 female", "PI", _hdr, "Plugs onto the Pi. Solder from the underside")
+part("J2", "C5124634", "2x20 female", "PI", _hdr, "Plugs onto the Pi. Fit the body under the board, solder the pins on top, by hand")
 cap("C11", "10uF", "PI", "+5V", why="At the Pi's 5 V pins")
 cap("C12", "100nF", "PI", "+5V", why="At the Pi's 5 V pins")
 cap("C13", "100nF", "PI", "+3V3", why="At the Pi's 3.3 V pin")

@@ -65,6 +65,24 @@ Power the Pi from this board only. Do not plug a second supply into the Pi's own
 
 The Pi's antenna sits under the front edge of this board. Every layer is kept free of copper there, x 20 to 36 mm and y 0 to 8 mm.
 
+## Board
+
+| Item | Choice |
+| --- | --- |
+| Stackup | JLCPCB JLC04161H-3313, 4 layers, 1.6 mm, 1 oz outer copper |
+| Layer 1 | Parts, signals, ground fill |
+| Layer 2 | Solid ground, 0.099 mm below layer 1 |
+| Layer 3 | Solid +5V |
+| Layer 4 | Signals, camera supply, ground fill |
+| USB pair, 90 Ω | 0.15 mm traces, 0.18 mm gap. Computed 90.7 Ω |
+| Ethernet pairs, 100 Ω | 0.13 mm traces, 0.20 mm gap. Computed 98 Ω |
+
+The impedances come from my own field solver, fed with the layer thicknesses and dielectric constants JLCPCB publishes for this stackup. Confirm both in [JLCPCB's calculator](https://jlcpcb.com/pcb-impedance-calculator) before ordering, and order with impedance control.
+
+The Ethernet traces are 0.13 mm wide, narrower than the 0.15 mm used elsewhere, because the pairs have to pass between the header's pins. EasyEDA's JLCPCB rule set for multilayer boards allows 0.102 mm.
+
+The ground plane has one intentional gap, under the Pi's antenna.
+
 ## Hand-routed on purpose
 
 | Net | Why |

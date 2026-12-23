@@ -15,7 +15,7 @@ The pack board sits on a Raspberry Pi Zero 2 W in the belt pack and replaces the
 | Current budget | About 1.2 A typical, 2.5 A peak, 3.3 A if every load peaks together | Worked out in [Topology](topology.md#power-tree) |
 | Board size | 65 × 56.5 mm. Same width as the Pi, overhangs it on the header side | Default, please confirm |
 | Layers | 4: parts and signals, ground, power, signals | Ethernet and USB pairs need a solid ground plane |
-| Parts | All surface-mount parts on top. The Pi header solders in from underneath | Keeps assembly single-sided |
+| Parts | All surface-mount parts on top. The Pi header is fitted by hand: its body goes under the board, facing the Pi, and its pins are soldered on top | Keeps assembly single-sided |
 | Fabricator | JLCPCB | House default |
 | Environment | Worn on the body, 0 to 40 °C, inside an enclosure | Assumed |
 

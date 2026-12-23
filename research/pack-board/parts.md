@@ -47,7 +47,7 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 
 | Ref | Value | Manufacturer part | LCSC | Package | Purpose |
 | --- | --- | --- | --- | --- | --- |
-| J2 | 2x20 female | 2.54-2*20P female | C5124634 | 2x20 2.54 mm | Plugs onto the Pi. Solder from the underside |
+| J2 | 2x20 female | 2.54-2*20P female | C5124634 | 2x20 2.54 mm | Plugs onto the Pi. Fit the body under the board, solder the pins on top, by hand |
 | C11 | 10uF | CL10A106KP8NNNC | C19702 | 0603 | At the Pi's 5 V pins |
 | C12–C14 | 100nF | CL05B104KO5NNNC | C1525 | 0402 | At the Pi's 5 V pins; At the Pi's 3.3 V pin; Debounce |
 | J3 | UART | PZ254V-11-03P | C2937625 | 1x3 2.54 mm | Serial console, 3.3 V |
