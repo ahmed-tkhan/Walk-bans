@@ -9,7 +9,7 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | Step | State |
 | --- | --- |
 | Brief, topology, parts | Drafted. The [brief](research/pack-board/brief.md#decisions-still-open) lists five open decisions |
-| Schematic | Drawn. The netlist matches [spec.py](designs/pack-board/spec.py) and the electrical rule check is clean. [Page images](designs/pack-board/evidence/schematic/) |
+| Schematic | Drawn. The netlist matches [spec.py](designs/pack-board/spec.py) and the electrical rule check is clean. [PDF](designs/pack-board/production/pack-board-rev-a-schematic.pdf), [page images](designs/pack-board/evidence/schematic/) |
 | PCB | Routed and labelled. EasyEDA's design rule check passes with no errors, and the exported copper matches the schematic. Still to do: the design checklist. Pictures: [top](designs/pack-board/evidence/pcb/board-top.png), [bottom](designs/pack-board/evidence/pcb/board-bottom.png), [copper layers](designs/pack-board/evidence/pcb/layers.png), [part numbers](designs/pack-board/evidence/pcb/parts.png) |
 | Production files | [Ready to upload](designs/pack-board/production/), after the steps listed there |
 | Tested on hardware | No |

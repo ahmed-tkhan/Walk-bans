@@ -8,8 +8,9 @@
 | [jlcpcb-bom.csv](jlcpcb-bom.csv) | Parts list for JLCPCB assembly |
 | [jlcpcb-cpl.csv](jlcpcb-cpl.csv) | Part positions for JLCPCB assembly |
 | [pack-board-rev-a.356a](pack-board-rev-a.356a) | Netlist for a bare-board tester. JLCPCB does not ask for it |
+| [pack-board-rev-a-schematic.pdf](pack-board-rev-a-schematic.pdf) | Schematic, seven pages, for reading and printing |
 
-All four files were compared with [spec.py](../spec.py): the nets rebuilt from the Gerber copper, the parts, the positions and the tester netlist all match.
+The four factory files were compared with [spec.py](../spec.py): the nets rebuilt from the Gerber copper, the parts, the positions and the tester netlist all match.
 
 ## Before ordering
 
@@ -60,7 +61,8 @@ R47 stays empty.
 
 1. In EasyEDA, save, close the PCB tab and open it again. Straight after a large edit, EasyEDA writes the tester netlist without the names of most via nets.
 2. Run the design rule check, then export the Gerbers, the BOM, the pick-and-place file and the IPC-D-356A netlist.
-3. Check the export from the repository root. The scripts need Python with shapely, numpy, scipy and Pillow.
+3. For the schematic PDF, export with the theme `Black on White` and the line width `Follow the Zoom Change`. The default gives lines too thin to print.
+4. Check the export from the repository root. The scripts need Python with shapely, numpy, scipy and Pillow.
 
 ```text
 python designs/pack-board/check_gerbers.py FOLDER

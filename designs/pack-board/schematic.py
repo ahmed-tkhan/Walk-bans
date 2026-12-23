@@ -572,7 +572,7 @@ def camera():
     p.w("R51.2", (850, 680), (850, 580)).w("R50.2", (850, 580)).V("C69", 850, 535).w("C69.1", (850, 580)).gnd("C69.2")
 
     p.title(960, 805, "To the head unit: camera cable")
-    p.put("J4", 1050, 680)
+    p.put("J4", 1050, 680).label_at("J4", "Designator", 1066, 710).label_at("J4", "Name", 1066, 700)
     p.w("J4.10", (1060, 750), (1105, 750), (1105, 740)).flag((1105, 740), "GND").w("J4.9", (1060, 620)).gnd((1060, 620))
 
     p.title(400, 480, "Centre taps, chip side")
