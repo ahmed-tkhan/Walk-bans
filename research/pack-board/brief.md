@@ -50,7 +50,7 @@ multilayer, usb, ext-io, smps, high-current, analog, adc, hs-digital, crystal, e
 
 ## Decisions still open
 
-I picked a default for each so the design could move. None of them has been confirmed.
+Each has a default for now, so that the design could move. None of them has been confirmed.
 
 | Question | Default used | Why it matters |
 | --- | --- | --- |

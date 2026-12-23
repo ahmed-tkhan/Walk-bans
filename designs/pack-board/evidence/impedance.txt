@@ -1,0 +1,9 @@
+Checks against known answers
+  one thin trace, 0.4 mm wide, 0.2 mm above ground, er 4.4: 48.4 Ω, formula 48.7 Ω, -0.5 %
+  thin pair in air between two planes, one side: 83.2 Ω, formula 83.5 Ω, -0.3 %
+Pairs on layer 1, with solder mask
+  USB       trace 0.15  gap 0.18 mm  JLC04161H-3313    91 Ω, target 90 Ω, +1 %
+  USB       trace 0.15  gap 0.18 mm  JLC04161H-7628   111 Ω, target 90 Ω, +23 %
+  Ethernet  trace 0.13  gap 0.20 mm  JLC04161H-3313    98 Ω, target 100 Ω, -2 %
+  Ethernet  trace 0.13  gap 0.20 mm  JLC04161H-7628   119 Ω, target 100 Ω, +19 %
+0 checks off by more than 1 %

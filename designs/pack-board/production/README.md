@@ -15,11 +15,11 @@ The four factory files were compared with [spec.py](../spec.py): the nets rebuil
 ## Before ordering
 
 1. Finish the Phase 0 bench tests. They can still change the camera, the audio path or the cable.
-2. Finish the design checklist, which is not written yet.
+2. Go through the open rows of the [design checks](../../../research/pack-board/checks.md). The [picture guide](../eye-check.md) shows what to look at.
 3. Upload the Gerber zip and read JLCPCB's own manufacturing report. Expect a remark about the USB-C connector: the strips of solder mask between its pads are 0.10 mm wide, JLCPCB's published minimum for green.
-4. Enter both pairs from the table below in [JLCPCB's impedance calculator](https://jlcpcb.com/pcb-impedance-calculator). My figures come from my own solver.
+4. Enter both pairs from the table below in [JLCPCB's impedance calculator](https://jlcpcb.com/pcb-impedance-calculator). The computed figures there come from [impedance.py](../impedance.py).
 5. Check every part's rotation in the placement preview, above all U1 to U9, T1, X1, Y1, C3, D1 to D11, the LEDs, BZ1 and the connectors. Pin 1 and polarity marks are on the board.
-6. Check stock again. When I looked, TPA6203A1DGNR was the scarcest part, with 2,380 left. Each board needs two.
+6. Check stock again. On 22 December 2026 TPA6203A1DGNR was the scarcest part, with 2,380 left. Each board needs two. The design checks list a few [alternates](../../../research/pack-board/checks.md#alternates).
 
 ## Order settings
 
@@ -42,16 +42,16 @@ Put this in the assembly remark:
 
 Impedance to confirm, on layer 1 above the ground on layer 2:
 
-| Pair | Trace | Gap | Target | My result |
+| Pair | Trace | Gap | Target | Computed |
 | --- | --- | --- | --- | --- |
-| USB | 0.15 mm | 0.18 mm | 90 Ω | 90.7 Ω |
+| USB | 0.15 mm | 0.18 mm | 90 Ω | 91 Ω |
 | Ethernet | 0.13 mm | 0.20 mm | 100 Ω | 98 Ω |
 
 ## Fit by hand
 
 | Part | How |
 | --- | --- |
-| J2, 2 × 20 socket | Body under the board, solder on top. It plugs onto the Pi |
+| J2, 2 × 20 socket | Body under the board, solder on top. It plugs onto the Pi. The maker allows 220 °C for 10 s at most, so solder each pin quickly |
 | J3, 3-pin header | On top. Only needed for the serial console |
 | R11 **or** R12, 0 Ω 0805 | R11 sends 12 V to the camera, R12 sends 5 V. Never fit both. Measure what the camera needs first: the wrong one destroys it |
 

@@ -60,7 +60,7 @@ Power the Pi from this board only. Do not plug a second supply into the Pi's own
 | INA_P, INA_N | Kelvin | Taken from the inside edges of R3's pads |
 | MIC1LP/LM/RP/RM | Short, over ground | Away from the boost and the amplifier outputs |
 | OSC_OUT, MCLK, I2S | 33 Ω at the driver | Oscillator next to the codec |
-| ETH_X1, ETH_X2 | Under 5 mm | Ground plane below, no other signals |
+| ETH_X1, ETH_X2 | Crystal within 5 mm of the pins | Ground plane below, no other signals |
 | +5V | Wide copper | 3.3 A worst case |
 
 The Pi's antenna sits under the front edge of this board. Every layer is kept free of copper there, x 20 to 36 mm and y 0 to 8 mm.
@@ -74,10 +74,10 @@ The Pi's antenna sits under the front edge of this board. Every layer is kept fr
 | Layer 2 | Solid ground, 0.099 mm below layer 1 |
 | Layer 3 | Solid +5V |
 | Layer 4 | Signals, camera supply, ground fill |
-| USB pair, 90 Ω | 0.15 mm traces, 0.18 mm gap. Computed 90.7 Ω |
+| USB pair, 90 Ω | 0.15 mm traces, 0.18 mm gap. Computed 91 Ω |
 | Ethernet pairs, 100 Ω | 0.13 mm traces, 0.20 mm gap. Computed 98 Ω |
 
-The impedances come from my own field solver, fed with the layer thicknesses and dielectric constants JLCPCB publishes for this stackup. Confirm both in [JLCPCB's calculator](https://jlcpcb.com/pcb-impedance-calculator) before ordering, and ask for this stackup in the order.
+[impedance.py](../../designs/pack-board/impedance.py) computes the impedances from the layer thicknesses and dielectric constants JLCPCB publishes for this stackup. Confirm both in [JLCPCB's calculator](https://jlcpcb.com/pcb-impedance-calculator) before ordering, and ask for this stackup in the order.
 
 JLCPCB's [Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) takes standard stackups only. Its calculator lists JLC04161H-3313 as an ordinary option with no surcharge, so it should qualify, but JLCPCB does not say so outright. If it is refused, take the default JLC04161H-7628. Nothing on the board has to change: the pairs become 111 Ω and 119 Ω, and they are so short (9 mm and 40 mm) that the reflection stays below −26 dB.
 
