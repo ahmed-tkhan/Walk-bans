@@ -150,19 +150,19 @@ def rails():
         if on_rail(net):
             volts = 0.6 * BOOST if net in ("+12V", "CAM_V") else high
             note("%-10s %8.2f %9.1f µF %11.1f µF   %s" % (net, volts, 1e6 * farads(net), 1e6 * farads(net, volts), spec.span(on_rail(net))))
-    for ref, net, volts in (("U4", "+3V3A", 3.3), ("U5", "+1V8", 1.8)):
+    for ref, net, volts, least, most in (("U4", "+3V3A", 3.3, 0.47, 200), ("U5", "+1V8", 1.8, 0.7, 10)):
         low, high = 0.9 * farads(net, volts), 1.1 * farads(net)
-        row("%s output capacitance" % ref, "%.1f to %.1f µF" % (1e6 * low, 1e6 * high), "0.7 to 10 µF", low > 0.7e-6 and high < 10e-6)
+        row("%s output capacitance" % ref, "%.1f to %.1f µF" % (1e6 * low, 1e6 * high), "%g to %g µF" % (least, most), low > 1e-6 * least and high < 1e-6 * most)
     single = val("C7") * kept(spec.PARTS["C7"]["lcsc"], 12.36)
     note("Boost output: two 22 µF parts keep %.1f µF. The datasheet's single 22 µF would keep about %.1f µF." % (1e6 * farads("+12V", 12.36), 1e6 * single))
     note("U2 input: C5 keeps %.1f µF, backed by C3 on the same plane. Its datasheet tests with 10 µF plus 100 µF." % (1e6 * val("C5") * kept("C19702", 5.0)))
 
     head("5. Regulators")
     drop = RAILS["+5V"][0] - RAILS["+3V3A"][1]
-    row("U4 headroom at the lowest 5 V", "%.2f V" % drop, "0.25 V dropout", drop > 0.25)
+    row("U4 headroom at the lowest 5 V", "%.2f V" % drop, "0.15 V dropout", drop > 0.15)
     row("U5 headroom", "%.2f V" % (RAILS["+3V3A"][0] - RAILS["+1V8"][1]), "0.25 V dropout", True)
-    for ref, volts, amps in (("U4", 5.25 - 3.3, 0.02), ("U5", 3.3 - 1.8, 0.006)):
-        row("%s heat" % ref, "%.0f mW, +%.0f °C" % (1e3 * volts * amps, 193.4 * volts * amps), "193 °C/W", amps < 0.25)
+    for ref, volts, amps, theta in (("U4", 5.25 - 3.3, 0.02, 187.1), ("U5", 3.3 - 1.8, 0.006, 193.4)):
+        row("%s heat" % ref, "%.0f mW, +%.0f °C" % (1e3 * volts * amps, theta * volts * amps), "%.0f °C/W" % theta, amps < 0.25)
 
 
 # --- Heat --------------------------------------------------------------------------
@@ -179,7 +179,7 @@ def heat():
         ("U7, U8 amplifier, worst sine level", amp, 62.8, 125, "TPA6211A1, same package"),
         ("U9 Ethernet", 5.25 * 0.085, 45, 125, "assumed for this QFN"),
         ("U6 codec", 0.05, 31.9, 105, "datasheet"),
-        ("U4 regulator", 0.04, 193.4, 125, "datasheet"),
+        ("U4 regulator", 0.04, 187.1, 125, "datasheet"),
     ]
     for name, watts, theta, limit, source in parts:
         hot = 60 + watts * theta
@@ -237,7 +237,7 @@ def hot_plug():
         k = names == name
         note("%-27s +5V reaches %.2f V, Ethernet supply %.2f V, inrush up to %.0f A for some µs" % (name, top5[k].max(), eth[k].max(), amps[k].max()))
     real = names != cases[0][0]
-    row("+5V, against U2, U4, U7 and U8", "%.2f V" % top5[real].max(), "6.0 V, real ports", top5[real].max() < 6.0)
+    row("+5V, against U2, U7 and U8", "%.2f V" % top5[real].max(), "6.0 V, real ports", top5[real].max() < 6.0)
     row("Ethernet supply, against U9", "%.2f V" % eth[real].max(), "5.5 V, real ports", eth[real].max() < 5.5)
     note("No supply is a perfect source, but a stiff bench supply comes close. Switch it on after connecting, not before.")
     old, v5, _, _ = sweep((0.5, 1.5))
@@ -282,7 +282,7 @@ def signals():
     beacon = 0.030 + 2 * (5.25 - 2.6) / val("R18")
     row("Beacon switch Q1", "%.0f mA" % (1e3 * beacon), "AO3400A carries amps at 3.3 V gate drive", beacon < 1)
     row("Status LED from a GPIO", "%.1f mA" % (1e3 * (3.4 - 1.8) / val("R22")), "16 mA", True)
-    note("Enable inputs need 2.0 V (U2, U7, U8) and 1.2 V (U4). The Pi drives 3.3 V.")
+    note("Enable inputs need 2.0 V (U2, U7, U8), 1.2 V (U5) and 0.9 V (U4). All get 3.3 V.")
 
 
 # --- Ratings -----------------------------------------------------------------------------------
@@ -316,7 +316,7 @@ def ratings():
                 rows.append((watts / {"0402": 0.0625, "0805": 0.125}[spec.LIB[part["lcsc"]][3]], ref, watts))
     note("Resistors nearest their rated power: " + ", ".join("%s %.0f %%" % (r, 100 * s) for s, r, _ in sorted(rows, reverse=True)[:6]))
     row("Hardest worked resistor", "%s %.0f mW" % (max(rows)[1], 1e3 * max(rows)[2]), "R18 and R19 only while the beacon is lit", max(rows)[0] < 0.8)
-    for name, top, limit in (("U2, U4, U7, U8 supply", 5.25, 6.0), ("U9 supply", 5.25, 5.5), ("U1 supply", 3.4, 6.0), ("U1 sense inputs", 5.25, 26),
+    for name, top, limit in (("U2, U7, U8 supply", 5.25, 6.0), ("U4 supply", 5.25, 6.5), ("U9 supply", 5.25, 5.5), ("U1 supply", 3.4, 6.0), ("U1 sense inputs", 5.25, 26),
                              ("U3 switch pin", BOOST_MAX + 0.5, 30), ("U5 supply", 3.37, 6.0), ("U6 analog supplies", 3.37, 3.9),
                              ("Q1 drain", 5.25 + 1, 30), ("D4 reverse", 5.25, 75), ("F1", 5.25, 12)):
         row(name, "%.1f of %.1f V, %.0f %%" % (top, limit, 100 * top / limit), "", top < limit)

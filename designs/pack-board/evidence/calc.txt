@@ -55,16 +55,16 @@ Pack board calculations
   ETH_3V3        3.46       5.0 µF         3.5 µF   C55–C58
   ETH_1V0        1.10       1.3 µF         1.3 µF   C59–C62
   ETH_1V0U       1.10       1.1 µF         1.1 µF   C63, C64
-  U4 output capacitance                          5.2 to 8.8 µF              0.7 to 10 µF
+  U4 output capacitance                          5.2 to 8.8 µF              0.47 to 200 µF
   U5 output capacitance                          1.7 to 2.3 µF              0.7 to 10 µF
   Boost output: two 22 µF parts keep 11.1 µF. The datasheet's single 22 µF would keep about 5.5 µF.
   U2 input: C5 keeps 2.8 µF, backed by C3 on the same plane. Its datasheet tests with 10 µF plus 100 µF.
 
 5. Regulators
 -------------
-  U4 headroom at the lowest 5 V                  1.28 V                     0.25 V dropout
+  U4 headroom at the lowest 5 V                  1.28 V                     0.15 V dropout
   U5 headroom                                    1.39 V                     0.25 V dropout
-  U4 heat                                        39 mW, +8 °C               193 °C/W
+  U4 heat                                        39 mW, +7 °C               187 °C/W
   U5 heat                                        9 mW, +2 °C                193 °C/W
 
 6. Heat, with 60 °C air inside the case (assumed)
@@ -75,7 +75,7 @@ Pack board calculations
   U7, U8 amplifier, worst sine level             0.70 W, 104 °C             125 °C, 62.8 °C/W TPA6211A1, same package
   U9 Ethernet                                    0.45 W, 80 °C              125 °C, 45 °C/W assumed for this QFN
   U6 codec                                       0.05 W, 62 °C              105 °C, 31.9 °C/W datasheet
-  U4 regulator                                   0.04 W, 68 °C              125 °C, 193.4 °C/W datasheet
+  U4 regulator                                   0.04 W, 67 °C              125 °C, 187.1 °C/W datasheet
   typical  board 1.6 W + Pi 1.8 W = 3.3 W, about +22 °C inside a closed 70 x 62 x 25 mm plastic box (10 W/m²K assumed)
   peak     board 2.9 W + Pi 6.0 W = 8.9 W, about +58 °C inside a closed 70 x 62 x 25 mm plastic box (10 W/m²K assumed)
   So typical use fits a closed box. Long runs near peak need vents or a metal wall.
@@ -87,7 +87,7 @@ Pack board calculations
   a USB port holding 120 µF   +5V reaches 4.49 V, Ethernet supply 4.49 V, inrush up to 43 A for some µs
   a USB port holding 470 µF   +5V reaches 4.85 V, Ethernet supply 4.92 V, inrush up to 48 A for some µs
   a USB-C port switching on   +5V reaches 5.39 V, Ethernet supply 5.40 V, inrush up to 10 A for some µs
-  +5V, against U2, U4, U7 and U8                 5.39 V                     6.0 V, real ports
+  +5V, against U2, U7 and U8                     5.39 V                     6.0 V, real ports
   Ethernet supply, against U9                    5.40 V                     5.5 V, real ports
   No supply is a perfect source, but a stiff bench supply comes close. Switch it on after connecting, not before.
   Why C3 is a polymer: an ordinary can of the same size (0.5 to 1.5 Ω) lets +5V reach 7.2 V on real ports, and the Ethernet supply more.
@@ -120,7 +120,7 @@ Pack board calculations
   Button settles in 1.1 ms
   Beacon switch Q1                               54 mA                      AO3400A carries amps at 3.3 V gate drive
   Status LED from a GPIO                         1.6 mA                     16 mA
-  Enable inputs need 2.0 V (U2, U7, U8) and 1.2 V (U4). The Pi drives 3.3 V.
+  Enable inputs need 2.0 V (U2, U7, U8), 1.2 V (U5) and 0.9 V (U4). All get 3.3 V.
 
 11. Voltage and power ratings
 -----------------------------
@@ -128,7 +128,8 @@ Pack board calculations
   Highest capacitor voltage                      C5 5.2 of 10 V             
   Resistors nearest their rated power: R19 51 %, R18 51 %, R13 42 %, R32 18 %, R31 18 %, R30 18 %
   Hardest worked resistor                        R19 32 mW                  R18 and R19 only while the beacon is lit
-  U2, U4, U7, U8 supply                          5.2 of 6.0 V, 88 %         
+  U2, U7, U8 supply                              5.2 of 6.0 V, 88 %         
+  U4 supply                                      5.2 of 6.5 V, 81 %         
   U9 supply                                      5.2 of 5.5 V, 95 %         
   U1 supply                                      3.4 of 6.0 V, 57 %         
   U1 sense inputs                                5.2 of 26.0 V, 20 %        

@@ -68,7 +68,7 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 
 | Ref | Value | Manufacturer part | LCSC | Package | Purpose |
 | --- | --- | --- | --- | --- | --- |
-| U4 | LP5907 3.3V | LP5907MFX-3.3/NOPB | C80670 | SOT-23-5 | Quiet 3.3 V for the codec, on once the Pi's 3.3 V is up |
+| U4 | TPS7A20 3.3V | TPS7A2033PDBVR | C2862740 | SOT-23-5 | Quiet 3.3 V for the codec, on once the Pi's 3.3 V is up |
 | C15–C18, C20, C22, C27, C29 | 1uF | CL05A105KA5NQNC | C52923 | 0402 | U4 input; U4 output; U5 input; U5 output; U6 IOVDD, pin 7; U6 AVDD, pin 25; U6 DVDD, pin 32; X1 supply |
 | U5 | LP5907 1.8V | LP5907MFX-1.8/NOPB | C92498 | SOT-23-5 | Codec core supply, comes up after the analog supply |
 | U6 | TLV320AIC3104 | TLV320AIC3104IRHBR | C181753 | QFN-32 5x5 | Stereo codec, I2C 0x18, drives the I2S clocks |
@@ -134,11 +134,11 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 
 | Part | Needs | Fitted |
 | --- | --- | --- |
-| TLV320AIC3104 | 0.1 µF + 1 µF on each supply, 10 µF bulk | Same, but 4.7 µF bulk: the LP5907 allows 10 µF in total on its output |
+| TLV320AIC3104 | 0.1 µF + 1 µF on each supply, 10 µF bulk | Same, but 4.7 µF bulk |
 | TPA6203A1, each | 1 µF + 10 µF on VDD, 0.22 µF on BYPASS | Same |
 | RTL8152B | 0.1 µF on every supply pin, 4.7 µF on 5 V and 3.3 V, 1 µF on each 1.05 V output | Same |
-| MT3608 | 22 µF in, 22 µF out | 22 µF in, 2 × 22 µF out. A 25 V ceramic loses about half its value at 12 V |
-| LP5907, each | 1 µF in and out | Same |
+| MT3608 | 22 µF in, 22 µF out | 22 µF in, 2 × 22 µF out. Each keeps about 5.5 µF at 12.4 V, by Samsung's curve |
+| TPS7A20 and LP5907 regulators, each | 1 µF in and out | Same |
 | INA219, oscillator | 0.1 µF | 0.1 µF, plus 1 µF at the oscillator |
 
 ## Rejected
@@ -147,6 +147,7 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 | --- | --- |
 | WM8960 codec | Discontinued by Cirrus Logic. Last shipments were January 2024 |
 | TLV320AIC3204 codec | 84 in stock |
+| LP5907MFX-3.3 for U4 | Stock fell from 5354 to 20 on the day this was drawn. The TPS7A2033 has the same pins, takes 6.5 V instead of 6 V, and 54,184 were in stock |
 | TPA2005D1 and other class D amplifiers | They need an output filter on a cable this long |
 | JST SM08B-GHS-TB (genuine) | Out of stock. The Shou Han part has the same footprint |
 | SRV05-4 four-line ESD array | Its pads make differential pairs cross. USBLC6 lets them run straight through |
@@ -155,7 +156,7 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 
 - Codec: [TLV320AIC3104 datasheet](https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf). WM8960 status: [Cirrus Logic discontinued products](https://cirrus.com/products/eol)
 - Amplifier: [TPA6203A1 datasheet](https://www.ti.com/lit/ds/symlink/tpa6203a1.pdf)
-- Regulators: [LP5907 datasheet](https://www.ti.com/lit/ds/symlink/lp5907.pdf), [MT3608 datasheet](https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf)
+- Regulators: [TPS7A20 datasheet](https://www.ti.com/lit/ds/symlink/tps7a20.pdf), [LP5907 datasheet](https://www.ti.com/lit/ds/symlink/lp5907.pdf), [MT3608 datasheet](https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf)
 - Current monitor: [INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf)
 - Ethernet: [RTL8152B-VB-CG on LCSC](https://www.lcsc.com/product-detail/C50656.html), cross-checked with [Waveshare's ETH/USB HUB HAT schematic](https://files.waveshare.com/upload/0/08/ETH_USB_HUB_HAT.pdf)
 - Raspberry Pi: [mechanical drawing](https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf), [power supply documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc), [kernel configuration](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm64/configs/bcm2711_defconfig)

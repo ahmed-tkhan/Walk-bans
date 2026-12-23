@@ -32,7 +32,7 @@ USB-C 5 V, power bank
        -> U7, U8 amplifiers                                 0.2 A on speech, 0.65 A at full power
        -> FB10 -> RTL8152B                                  85 mA
             -> its own 3.3 V and 1.05 V regulators, not shared
-       -> U4 LP5907 -> +3V3A -> codec analog                10 mA
+       -> U4 TPS7A20 -> +3V3A -> codec analog               10 mA
             -> U5 LP5907 -> +1V8 -> codec core              5 mA
        -> beacon                                            50 mA when on
 ```

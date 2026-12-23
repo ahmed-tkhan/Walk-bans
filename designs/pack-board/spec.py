@@ -22,7 +22,7 @@ LIB = {
     "C87469": ("INA219AIDCNR", "Texas Instruments", "INA219AIDCNR", "SOT-23-8"),
     "C55136": ("SY6280AAC_C55136", "Silergy", "SY6280AAC", "SOT-23-5"),
     "C84817": ("MT3608", "Xi'an Aerosemi", "MT3608", "SOT-23-6"),
-    "C80670": ("LP5907MFX-3.3/NOPB", "Texas Instruments", "LP5907MFX-3.3/NOPB", "SOT-23-5"),
+    "C2862740": ("TPS7A2033PDBVR", "Texas Instruments", "TPS7A2033PDBVR", "SOT-23-5"),
     "C92498": ("LP5907MFX-1.8/NOPB", "Texas Instruments", "LP5907MFX-1.8/NOPB", "SOT-23-5"),
     "C181753": ("TLV320AIC3104IRHBR", "Texas Instruments", "TLV320AIC3104IRHBR", "QFN-32 5x5"),
     "C202146": ("TPA6203A1DGNR", "Texas Instruments", "TPA6203A1DGNR", "MSOP-8-EP"),
@@ -227,7 +227,7 @@ res("R22", "1k", "PI", "STATUS", "LED_STAT", "Status LED")
 part("LED5", "C2286", "red", "PI", {1: "LED_STAT", 2: "GND"}, "Status, driven by the Pi")
 
 # --- Audio codec, clock, microphones ------------------------------------------
-part("U4", "C80670", "LP5907 3.3V", "COD", {1: "+5V", 2: "GND", 3: "+3V3", 4: NC, 5: "+3V3A"},
+part("U4", "C2862740", "TPS7A20 3.3V", "COD", {1: "+5V", 2: "GND", 3: "+3V3", 4: NC, 5: "+3V3A"},
      "Quiet 3.3 V for the codec, on once the Pi's 3.3 V is up")
 cap("C15", "1uF", "COD", "+5V", why="U4 input")
 cap("C16", "1uF", "COD", "+3V3A", why="U4 output")
