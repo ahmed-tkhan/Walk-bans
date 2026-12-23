@@ -102,7 +102,7 @@ The black rectangle at the bottom is the window over the Pi's antenna. It is mea
 
 ## 10. Placement
 
-Heights above the board: T1 6.0 mm, C3 5.8, BZ1 5.0, L1 4.5. The warmest parts are U7 and U8 at full power, then U2, U3 and U9.
+Heights above the board, at most: T1 6.2 mm, C3 5.8, BZ1 5.5, L1 4.5. The warmest parts are U7 and U8 at full power, then U2, U3 and U9.
 
 ![Outline of every part, coloured by block](evidence/eye/10-placement.png)
 
@@ -153,12 +153,12 @@ Open the [PDF](production/pack-board-rev-a-schematic.pdf).
 
 ## 14. In EasyEDA's 3D view
 
-Open the PCB, then choose View, 3D Preview.
+Open the PCB, then choose View, 3D Preview. To try the board against a real Pi, print page 2 of the [case drawing](case/pack-board-rev-a-case.pdf) at 100 % and lay the Pi on it.
 
 | Look for | Checks |
 | --- | --- |
-| T1, C3, BZ1, L1 and every connector have a body | PRT-14 |
-| It fits where it has to go: 6.0 mm above the board plus the plugs, and 8.5 mm for J2's body below it plus the plastic of the Pi's own header | MEC-10 |
+| Every part has a body that looks right. Two are known to be wrong: J4 has none in EasyEDA's library, and J2 stands on the top instead of underneath | PRT-14 |
+| It fits where it has to go. The [case page](case/README.md) lists every height and opening | MEC-10 |
 
 ## 15. At JLCPCB, before ordering
 

@@ -62,7 +62,7 @@ How each row is checked: `api` by reading the design with a program, `drc` by Ea
 | PRT-11 | Coil current | must | review | pass | The peak is 1.46 A at the design limit and 2.33 A if U2 lets its most through. L1 is shielded and saturates at 3.5 A. |
 | PRT-12 | Stock and alternates | should | review | pass | All 59 part numbers were in stock on 22 December 2026. The scarcest was TPA6203A1DGNR with 2,380. [Alternates](#alternates) |
 | PRT-13 | Moisture and hand work | consider | review | pass | T1 takes 245 °C at most. J2 and J3 are soldered by hand. The moisture level of the other chips was not looked up. |
-| PRT-14 | 3D models | consider | eye |  | Look at the board in EasyEDA's 3D view. The tall parts are T1, C3, BZ1, L1 and J2. Guide: [14](../../designs/pack-board/eye-check.md#14-in-easyedas-3d-view) |
+| PRT-14 | 3D models | consider | eye |  | Every part has a 3D body except J4, which EasyEDA's library lacks. J2's body stands on the top there, but belongs underneath. Guide: [14](../../designs/pack-board/eye-check.md#14-in-easyedas-3d-view) |
 | PRT-15 | Land patterns | should | review | waived: a few library footprints differ from the maker's drawing | U4: pads 1.0 × 0.6 mm at ±1.1 mm, TI draws 1.1 × 0.6 at ±1.3. D5 to D11: 0.53 × 1.07 mm, ST draws 0.60 × 1.20. D1 and D2: 2.0 mm long with a 2.4 mm gap, the maker asks for 2.1 and 2.3. D3: a 1.9 mm gap, the maker draws 2.0. All cover the leads. |
 
 ## Supplies
@@ -122,7 +122,7 @@ How each row is checked: `api` by reading the design with a program, `drc` by Ea
 | ID | Topic | Severity | Checked by | Result | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | PLC-01 | Parts grouped by block | should | api, eye | pass | Supply on the left, magnetics and Ethernet in the middle, codec and amplifiers on the right. [Board picture][top] |
-| PLC-02 | Connectors on the edges | must | api, eye | pass | J1, J4 and J5 on the back edge, J6 on the front edge by the Pi's USB port. J1 sticks out 0.65 mm and J6 1.35 mm. J4 and J5 sit 0.35 and 0.5 mm inside. |
+| PLC-02 | Connectors on the edges | must | api, eye | pass | J1, J4 and J5 on the back edge, J6 on the front edge by the Pi's USB port. J1 sticks out 0.5 mm and J6 1.2 mm. J4 and J5 end 0.75 mm inside. |
 | PLC-03 | Distances asked for in the topology | must | api | pass | Crystal pads 5.0 and 3.4 mm from U9. Oscillator 1.8 mm from R23, codec resistors 1.7 mm from the codec. The rest is under PWR-10, PRO-11 and HS-10. |
 | PLC-04 | Noisy and quiet areas apart | should | eye |  | The boost converter is 40 mm from the codec. From left to right: supply, Ethernet, audio. Guide: [10](../../designs/pack-board/eye-check.md#10-placement) |
 | PLC-05 | T1, D5 and U9 beside their connectors | should | eye |  | T1 is 2.4 mm from J4. D5 is 0.9 mm from J6, and U9 is 7.3 mm from it. Guide: [3](../../designs/pack-board/eye-check.md#3-power-input-and-usb), [8](../../designs/pack-board/eye-check.md#8-ethernet-pairs) |
@@ -132,7 +132,7 @@ How each row is checked: `api` by reading the design with a program, `drc` by Ea
 | PLC-09 | Even copper on small parts | should | eye |  | Pads inside a pour join it by 0.25 mm spokes, so neither end soaks up all the heat. Guide: [9](../../designs/pack-board/eye-check.md#9-amplifiers) |
 | PLC-10 | Parts overlapping | must | drc | pass | No outlines overlap. Pads of different parts are 0.30 mm apart or more. |
 | PLC-11 | Parts near the board edge | must | drc | pass | Apart from connectors the nearest is C17, 0.67 mm. The board is cut out by router, with no V-groove. |
-| PLC-12 | Room to rework | should | eye |  | Heights: T1 6.0 mm, C3 5.8 mm, BZ1 5.0 mm, L1 4.5 mm. The two QFN chips have only small parts round them. Guide: [10](../../designs/pack-board/eye-check.md#10-placement) |
+| PLC-12 | Room to rework | should | eye |  | Heights at most: T1 6.2 mm, C3 5.8 mm, BZ1 5.5 mm, L1 4.5 mm. The two QFN chips have only small parts round them. Guide: [10](../../designs/pack-board/eye-check.md#10-placement) |
 | PLC-13 | Distance from warm parts | should | eye |  | C3 is 14 mm from U2 and U3. Y1 is 2.0 mm from U9, and X1 is 2.8 mm from U6. Guide: [10](../../designs/pack-board/eye-check.md#10-placement) |
 | PLC-14 | Areas kept free | must | api | pass | 3 mm round each screw hole, and x 20 to 36 mm, y 0 to 8 mm over the Pi's antenna, on all four layers. [layout.py][layout] refuses parts there. |
 | PLC-15 | Lights, button and headers within reach | should | eye |  | Button and status lights on the front edge, beacon lights beside the sounder, console header free on top. Guide: [10](../../designs/pack-board/eye-check.md#10-placement) |
@@ -268,10 +268,10 @@ How each row is checked: `api` by reading the design with a program, `drc` by Ea
 | MEC-07 | Inside corners and slots | must | fab |  | Open until JLCPCB's report. There are no inside corners. The narrowest slots are the plated ones for J6's shell, 0.50 mm. Guide: [15](../../designs/pack-board/eye-check.md#15-at-jlcpcb-before-ordering) |
 | MEC-08 | Copper to the outline | must | drc | pass | 0.5 mm on every layer. |
 | MEC-09 | Moving parts | must | api | n/a: none |  |
-| MEC-10 | Heights | must | eye |  | Above the board 6.0 mm, at T1, plus the plugs. Below it J2's body is 8.5 mm, and the Pi's pin header adds its own plastic. Guide: [14](../../designs/pack-board/eye-check.md#14-in-easyedas-3d-view) |
-| MEC-11 | Openings in the case | must | review | n/a: there is no case yet | Connector middles, from the front left corner: J1 x 12.5, J4 x 28.0, J5 x 46.7 mm on the back edge, J6 x 41.4 mm on the front edge. |
+| MEC-10 | Heights | must | eye |  | Above the board 6.2 mm at T1, or 9 mm with J3 fitted. Below it 11 mm down to the Pi. [Case page][case]. Guide: [14](../../designs/pack-board/eye-check.md#14-in-easyedas-3d-view) |
+| MEC-11 | Openings in the case | must | review | n/a: there is no case yet | Connector middles, from the front left corner: J1 x 12.5, J4 x 28.0, J5 x 46.7 mm on the back edge, J6 x 41.4 mm on the front edge. [Case page][case] |
 | MEC-12 | Fiducials | should | review | pass | Three, not symmetric: (18.4, 6.4), (8.0, 45.0) and (56.8, 48.0). |
-| MEC-14 | Parts over the edge | should | fab |  | Open until JLCPCB's report. J1 sticks out 0.65 mm and J6 1.35 mm. No edge plating and no half holes. Guide: [15](../../designs/pack-board/eye-check.md#15-at-jlcpcb-before-ordering) |
+| MEC-14 | Parts over the edge | should | fab |  | Open until JLCPCB's report. J1 sticks out 0.5 mm and J6 1.2 mm. No edge plating and no half holes. Guide: [15](../../designs/pack-board/eye-check.md#15-at-jlcpcb-before-ordering) |
 
 ## Print
 
@@ -370,6 +370,7 @@ For parts that are likely to run out. Stock is from JLCPCB on 23 December 2026.
 [assembly]: ../../designs/pack-board/assembly.py
 [bring-up]: ../../designs/pack-board/bring-up.md
 [calc]: ../../designs/pack-board/evidence/calc.txt
+[case]: ../../designs/pack-board/case/README.md
 [impedance]: ../../designs/pack-board/impedance.py
 [layers]: ../../designs/pack-board/evidence/pcb/layers.png
 [layout]: ../../designs/pack-board/layout.py

@@ -4,6 +4,7 @@
     python designs/pack-board/easyeda/board.py export FOLDER    the same, then write the factory files to FOLDER
     python designs/pack-board/easyeda/board.py pull             bring tracks, vias and part numbers changed in EasyEDA into routes.json
     python designs/pack-board/easyeda/board.py load             change the board in EasyEDA to what layout.py and routes.json say
+    python designs/pack-board/easyeda/board.py model FILE.step  write the board with its parts as a 3D model, about 50 MB, for designing a case
 
 The project has to be open in the EasyEDA Pro desktop program. The design is layout.py for the parts,
 holes, pours and labels, and routes.json for the copper. `load` replaces what was changed by hand in
@@ -195,7 +196,7 @@ def write_routes(path, have):
     ]) + "\n}\n", encoding="utf-8", newline="\n")
 
 
-# -- the four commands ---------------------------------------------------------
+# -- the commands --------------------------------------------------------------
 
 def check(editor):
     editor.save()
@@ -210,12 +211,28 @@ def check(editor):
     return not words and not rules["count"]
 
 
+def fetch(editor, kind):
+    data, size = b"", None
+    while size is None or len(data) < size:
+        size, part = editor("export", seconds=240, file=kind, at=len(data))
+        data += base64.b64decode(part)
+    return data
+
+
+def model(editor, path):
+    editor("open", board=BOARD, fresh=False)
+    path.write_bytes(fetch(editor, "model"))
+    print(f"{path}, {path.stat().st_size / 1e6:.0f} MB. Two things in it are not real: J2 stands on the top, but belongs underneath, "
+          "and J4 is missing because EasyEDA's library has no body for it.")
+    return True
+
+
 def export(editor, folder):
     if not check(editor):
         return False
     folder.mkdir(parents=True, exist_ok=True)
     for kind, name in FILES.items():
-        data = base64.b64decode(editor("export", seconds=240, file=kind))
+        data = fetch(editor, kind)
         (folder / name).write_bytes(data)
         if kind == "gerber":
             with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -263,9 +280,9 @@ def load(editor):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-    commands = {"check": check, "pull": pull, "load": load, "export": export}
+    commands = {"check": check, "pull": pull, "load": load, "export": export, "model": model}
     name, rest = (sys.argv[1:2] or [""])[0], sys.argv[2:]
-    if name not in commands or len(rest) != (name == "export"):
+    if name not in commands or len(rest) != (name in ("export", "model")):
         sys.exit(__doc__)
     return 0 if commands[name](Editor(), *map(Path, rest)) else 1
 

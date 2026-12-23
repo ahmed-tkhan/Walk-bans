@@ -56,7 +56,7 @@ Each has a default for now, so that the design could move. None of them has been
 | --- | --- | --- |
 | Which exact camera board, and is it 12 V or 5 V? | Neither supply link is fitted. Solder R11 for 12 V or R12 for 5 V | The wrong voltage destroys the camera |
 | Are two head cables acceptable? | Yes: 8 pins for the camera, 10 for audio. Different sizes, so they cannot be swapped | One connector would need 14 to 18 contacts |
-| Is 65 × 56.5 mm fine for the belt pack? | Yes | Sets the enclosure |
+| Is 65 × 56.5 mm fine for the belt pack? | Yes | Sets the enclosure. The [case page](../../designs/pack-board/case/README.md) has the heights and openings, and a paper template |
 | Is a short Micro-USB jumper to the Pi acceptable? | Yes | The Pi's USB data lines are not on its header |
 | Which power bank? | Any 5 V / 3 A USB-C bank with a short, thick cable | The Pi and the Ethernet chip both need about 4.75 V or more |
 

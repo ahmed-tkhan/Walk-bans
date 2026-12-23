@@ -112,7 +112,7 @@ The commands are for Raspberry Pi OS with I2C turned on and `i2c-tools` installe
 | --- | --- | --- | --- |
 | Status light | `pinctrl set 24 op dh` | LED5 on | |
 | Button | `pinctrl get 27`, then hold SW1 and repeat | `hi`, then `lo` | |
-| Beacon | `pinctrl set 17 op dh`, then `dl` to stop | LED3, LED4 and the sounder. It is loud: 85 dB at 10 cm | |
+| Beacon | `pinctrl set 17 op dh`, then `dl` to stop | LED3, LED4 and the sounder. It is loud: 85 dB at 10 cm. If it only ticks, it has no tone generator of its own, although LCSC lists it with one. Then software has to switch GPIO17 at 2.7 kHz | |
 | I2C | `pinctrl set 26 op dh`, then `i2cdetect -y 1` | 18 and 40 | |
 | Current monitor | `echo ina219 0x40 \| sudo tee /sys/bus/i2c/devices/i2c-1/new_device`, then read `curr1_input` under `/sys/class/hwmon/` | Within 5 % of the bench supply, in mA | |
 | Camera supply | `pinctrl set 22 op dh` | TP5 5 V, TP6 12.4 V | |
