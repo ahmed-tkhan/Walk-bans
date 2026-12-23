@@ -1,68 +1,66 @@
-# R08 Frame
+# R08: frame
 
-**Decision: buy real lenses, print fit samples at home, then order front, temples and lids in black-dyed MJF nylon (PA12) from JLC3DP. Printed hinge with a 2 mm steel pin. The corner idea works: use it.**
+**Decision: buy the lenses, print fit samples at home, then order front, temples and lids in black-dyed MJF nylon (PA12) from JLC3DP. Printed hinge, 2 mm steel pin. The corner idea works, so use it, but the camera chosen in R04 makes the corners 12.4 mm thick instead of 10.4.**
 
-Not a donor frame: its thin temples and hinges do not match a 10.4 mm thick temple, and the wires would need grooves cut into finished acetate. Not resin: brittle, and uncured resin is a skin allergen (memory).
+No donor frame: thin temples, unknown hinge sizes, and the wires would need grooves cut into finished acetate. No resin: brittle, and uncured resin is a skin allergen (memory).
 
-Files in `docs/frame/`: `lens-outline.json` (lens, plus reference outer edge), `frame-spec.png` (sketch, not a drawing to scale from).
+In `docs/frame/`: `lens-outline.json` (lens and front outline as point lists), `frame-spec.png`.
 
-## What the original measures
-Size 50: lens 50 x 41 mm, diagonal 54.8, bridge 22, temple 150, hinge value 133 ([Ray-Ban India](https://india.ray-ban.com/0rb2140-green-902.html)).
-I measured the turntable photos on that page (camera fit, about +-1 mm, +-2 deg): front 142 mm wide, about 5 mm thick, front curve R 213 mm, each lens turned about 10 deg, front leaning about 21 deg against the temple, temple 10.8 mm high in front and 13.6 at the belly, bend about 107 mm behind the face, 40 deg down.
-The traced lens, scaled to 50 x 41, gives a 54.6 mm diagonal against the listed 54.8.
-The [camera version](https://india.ray-ban.com/ray-ban-meta-wayfarer-0rw4012536011m.html) measures 144 mm wide in its photos, with a 6 mm camera ring 66 mm from the middle.
+## The original
+Size 50: lens 50 x 41, diagonal 54.8, bridge 22, temple 150 ([Ray-Ban India](https://india.ray-ban.com/0rb2140-green-902.html)). Measured from its photos (±1 mm, ±2°): 142 wide, 5 thick, front radius 213, lean 21° against the temple, temple 10.8 to 13.6 high. The [camera version](https://india.ray-ban.com/ray-ban-meta-wayfarer-0rw4012536011m.html) measures 144 wide. My lens outline has a 54.6 diagonal.
 
 ## The corner idea: yes
-Hinge inboard, temple end forms the visible corner. I turned the shapes through 0 to 90 deg in steps of 1 deg (plan view, front taken as flat):
+Checked in plan view, 0 to 90° in 1° steps, with the curved front:
 
-- No collision; smallest gap 0.15 mm, the drawn seam.
-- The camera looks past nothing, so no tunnel and no picture edge from the frame.
-- Opening closes the seam, and the seam is the stop: 0.13 mm there equals 1 deg of aim. Print tolerance of +-0.3 mm is therefore about +-2 deg; file or shim once.
-- Price: a visible vertical seam 3 mm outside each lens, 149 mm total width, and a camera window that faces sideways, unprotected, when folded.
+- No collision. Smallest gap 0.15, the seam itself.
+- The front never enters the picture; no camera cable crosses the hinge.
+- The seam is the stop: 0.13 mm there is 1° of aim, so ±0.3 print error is about ±2°. File or shim once.
+- Price: a visible seam 3 mm outside each lens, 153 overall, and a window that faces sideways when folded. Use a hard case.
 
 ## Specification (mm)
-x = from the middle outwards, y = up from lens centre along the leaning front, distances "behind" are from the front face.
+x outwards from the middle; y up along the leaning front from lens centre; "behind" = along the temple from its top front corner.
 
 | Item | Value |
 |---|---|
-| Lens centres / bridge | x = +-36 / 22 |
-| Front | x = 0 to 64 each side, 5.0 thick, bent around a vertical cylinder R 350 (lens turn about 6 deg) |
-| Forward lean | 15 deg against the temple (less than the original, kinder to cheeks and camera) |
-| Rim / brow / bridge bar | 4.5 wide / 5.5 high above lens / 7.5 high, underside at y = +9.5 |
-| Outer edge | follow the reference list, cut at x = 64 |
-| Temple front end | x = 64.15 to 74.55; y = +8 to +22.5, continuing the brow line; face cut 15 deg, flush with the front |
-| Camera axis | x = 69.4, y = +16.5; parallel to the head's centre line, 2 deg inwards |
-| Window | 8 dia x 1 clear disc, flush, fixed to the temple; pocket behind it up to 8.0 wide |
-| Recording light | 2 dia, y = +10.5, walled off from the window |
-| Left corner | same shape with a dummy ring |
+| Lens centres; bridge | x = ±36; 22 |
+| Front | x = 0 to 64 per side, 5.0 thick, bent to radius 350 (lens turns 6°) |
+| Lean | 15° against the temple |
+| Front outline | `front_half_outline`: 4.0 outside the lens, 5.6 along the brow, 3.0 at the seam |
+| Bridge bar | y = +9.5 to +17 |
+| Corner | x = 64.15 to 76.55, y = +8 to +22.5, flush with the front |
+| Camera axis | x = 70.35, y = +15.1; straight ahead, 5° down |
+| Window | 10 dia x 1, flush, on a ledge with 8.6 opening |
+| Lens front | 2.4 behind the window's outer face |
+| Pocket | 9.2 dia for the barrel, then 10.3 square for the base |
+| Recording light | 1.5 dia, x = 74.75, y = +9.9, own hole, 6 deep at most |
+| Left corner | same, dummy ring |
 
-**Hinge.** Vertical axis parallel to the leaning front, at x = 61.5, 2.65 behind the front's rear face. Eyes 4.8 dia. Stack from top: temple 2.3, gap 0.2, front 2.5, **wire window 4.5**, front 2.5, gap 0.2, temple 2.3 = 14.5. Pin: stainless dowel 2.0 x 14 (memory: ISO 2338). Print holes 1.7; drill temple eyes 2.0 (tight), front eyes 2.1 (free); seal the ends with glue. No spring hinge: it would move the camera.
+The pocket fits R04's head (10 x 10 base, 8.9 barrel, 8.5 long; step depths scaled from its drawing). Its 8.5 cable has 3.5 below the base to bend, but must be folded before the inside narrows to 8. A head up to 7.8 wide would bring back 10.4 corners and 149 overall.
 
-**Temple.** Height 14.5 at the face, 17.4 from 20 behind to 80 behind, 10.4 thick, wall 1.2, inside 15 x 8. Taper to 9 x 6 at 100. Bend at 105, 40 deg down, R 20, tip 42 long. Flare 3.5 deg outwards, giving about 140 between the temples at the ear. Tip: 2 mm bendable wire core in a soft TPU sleeve, so it can be fitted by hand. Lid on the head side, 1.2 thick, from 18 to 90 behind, front hook plus three M1.6 x 5 screws.
+**Hinge.** Axis parallel to the leaning front, x = 61.5, 2.65 behind the front's rear face. Eyes 4.8 dia. From the top: temple 2.3, gap 0.2, front 2.5, **wire window 4.5**, front 2.5, gap 0.2, temple 2.3. Stainless dowel 2.0 x 14 (ISO 2338, memory). Print holes 1.7; drill temple eyes 2.0 (tight), front eyes 2.1 (free); seal ends with glue. I found no optical hinge with a drawing; [FLOWLINK](https://www.mido.com/en/exhibitor-news/wobe-presenta-flowlink-la-cerniera-per-smart-glasses) passes cables but shows no price or shop.
 
-**Lens and groove.** Replacement lenses for this model, size 50: [US$34.99 a pair, 85 % tint, 100 % UV, free shipping](https://www.thesunglassfix.com/ray-ban-rb2140-original-wayfarer-replacement-sunglass-lenses-50mm-wide-lenses). V groove 0.9 deep, 2.2 wide, bottom = outline + 0.1. Snap in from the front; clear silicone if loose. Let the groove follow a sphere, radius as a parameter (88 to 130). Scan the delivered lens and replace the outline before ordering nylon.
+**Temple.** 12.4 thick (10.3 inside) to 30 behind, 10.4 (8 inside) from 45. Height 14 at the front, 17.4 (15 inside) from 20 to 80, 9 x 6 at 100. Bend at 105, 40° down, radius 20, tip 42: bendable 2 mm wire in a TPU sleeve. Flare 3.5° outwards, about 140 apart at the ears. Lid on the head side, 15 to 90, front hook, three M1.6 screws. The camera enters there and slides forward.
 
-**Five wires.** Bose runs one flex past the pin with slack loops ([patent](https://patents.google.com/patent/US10353221)); a [Ray-Ban Stories teardown](https://beckystern.com/2023/04/30/ray-bans-stories-teardown/) shows flex between two hinge eyes. Do the same:
+**Five wires.** Use one single-layer flex, 0.07 thick, 3.0 wide, cut to shape. [Bose](https://patents.google.com/patent/US10353221) and [Ray-Ban Stories](https://beckystern.com/2023/04/30/ray-bans-stories-teardown/) also run flex through the hinge.
 
-- Put a 4 mm sleeve on the pin in the window; the wires wrap round its outer side, 90 deg open, 180 deg folded.
-- Leave 3.5 mm slack in a free pocket 14 x 4 behind the hinge.
-- Carry on in a rear channel in the brow, 3.0 x 1.6, closed with a glued strip.
-- Best conductor: one single-layer flex strip, 0.07 thick, 4 wide, five 0.5 traces, about 0.36 ohm per line temple to temple. JLCPCB asks for at least [10 to 15 x thickness](https://jlcpcb.com/capabilities/flex-pcb-capabilities) for repeated bending; 2 mm is 28 x.
-- My fatigue estimate (formula from memory): flex 15,000 folds, wire with 0.025 mm strands 6,700, ordinary 0.05 mm strands only 900.
+- Channel in the brow's rear, 3.2 x 1.4, from 1.2 above the lens, closed with a 1.0 strip; then down beside the lens, under the upper front eye.
+- Around a 4.0 sleeve on the pin, in through a notch in the lid's front edge, with 3.5 slack behind it.
+- A 0.5 trace is about 0.36 ohm temple to temple: share width by current.
+- Fold life, my estimate (formula from memory): flex 15,000, wire with 0.025 strands 6,700, with 0.05 strands 900. Radius 2 is 28 x thickness; [JLCPCB asks 10 to 15](https://jlcpcb.com/capabilities/flex-pcb-capabilities).
 
-**Material.** [JLC3DP PA12](https://jlc3dp.com/help/article/PA12-HP-Nylon): 48 MPa, 175 C heat deflection, +-0.3 mm, 72 h build; [dyeing offered](https://jlc3dp.com/capabilities/3d-printing-service/multi-jet-fusion), walls over 1.0 mm. HP's PA12 passed [skin irritation and sensitisation tests](https://mdmf.hkust.edu.hk/files/HP%20MJF%20-%20PA12%20-%20Biocompatibility%20Certificate.pdf) with fresh powder, undyed parts not specified. The result is matte black, not polished.
-Home samples: PETG or ASA, 0.2 nozzle; temples lying on their outer side, front face down on supports. No carbon-fibre filament on skin (memory).
+**Lenses.** [Size 50 replacements](https://www.thesunglassfix.com/ray-ban-rb2140-original-wayfarer-replacement-sunglass-lenses-50mm-wide-lenses), US$34.99 a pair, free shipping. V groove 0.9 deep, 2.2 wide, centred 2.2 behind the face, bottom at outline + 0.1, following a sphere of radius 88 to 130 (parameter). Snap in from the front. Scan the real lens before ordering nylon.
 
-**Fit.** Printed nose pads at most 3.5 behind the rear face, or folded temples hit them, plus stick-on silicone. Comfort peaks near [0.34 N per side](https://ira.lib.polyu.edu.hk/bitstream/10397/108253/1/Zhang_Comprehensive_Study_Temple.pdf) for normal glasses; aim for 0.5 to 0.8 N here (judgement). Estimated weight without electronics: 34 g.
+**Material.** [PA12](https://jlc3dp.com/help/article/PA12-HP-Nylon): 48 MPa, ±0.3 mm, walls from 1 mm, heat deflection 175 °C; [dyeing offered](https://jlc3dp.com/capabilities/3d-printing-service/multi-jet-fusion). HP's PA12 [passed skin tests](https://mdmf.hkust.edu.hk/files/HP%20MJF%20-%20PA12%20-%20Biocompatibility%20Certificate.pdf) with fresh powder; dye is not mentioned. Home samples: PETG, 0.2 nozzle, temples on their outer side, front face down on supports.
+
+**Fit.** Nose pads up to 9 behind the front (folded temples pass at 11), plus silicone. Aim for 0.5 to 0.8 N per side (judgement; [0.34 felt best](https://ira.lib.polyu.edu.hk/bitstream/10397/108253/1/Zhang_Comprehensive_Study_Temple.pdf) on normal glasses). About 34 g without electronics.
 
 ## Risks
-1. Wire fatigue at the hinge: fold a sample 1,000 times first.
-2. Seam steps: sand both parts together, assembled.
-3. A camera module wider than 8.0 needs an 11.1 thick front end (150.5 total).
+1. Flex breaking at the hinge: fold a sample 1,000 times first.
+2. Seam steps: sand the parts assembled.
+3. Thin rim (3.0) carrying the hinge.
 
 ## Not verified
-- Lens curve and edge thickness; whether lenses snap into nylon cold.
-- Nylon price: only "from $1" is published. My guess is US$20 to 40 plus shipping.
-- Bought hinges: no dimensioned drawing found; eBay pages were blocked.
-- No openly licensed CAD fits: [one](https://www.myminifactory.com/fr/object/wayfarer-glasses-4524) is non-commercial and lists only an STL, [another](https://github.com/f1yn/project-helios) expects round lenses.
-- Head widths, home filament data, hinge strength: not researched or tested.
+- Anything physical or in 3D; hinge strength; the flex path.
+- Lens curve and thickness; cold snap-in.
+- Nylon price (my guess US$20 to 40 plus shipping); dyed nylon on skin.
+- Head widths, home filaments, pin and screw supply.

@@ -36,8 +36,8 @@ Distances *s* are in mm behind the front face, along the arm. Heights are measur
 
 | s | Right arm | s | Left arm |
 | --- | --- | --- | --- |
-| 0 to 1 | Window, clear disc 8 × 1 | 2 to 28 | Music board, 26 × 14.4 × 0.8. Bluetooth antenna at the front end |
-| 1 to 12 | Camera, pocket 10.3 × 10.3 × 11. This end is 12.1 thick and 14.5 high | 29 to 67 | Battery pocket 38 × 15 × 8 |
+| 0 to 1 | Window, clear disc 10 × 1 on a ledge with an 8.6 opening | 2 to 28 | Music board, 26 × 14.4 × 0.8. Bluetooth antenna at the front end |
+| 1 to 12 | Camera, pocket 10.3 × 10.3 × 11. This end is 12.4 thick and 14.5 high, back to 10.4 from 45 | 29 to 67 | Battery pocket 38 × 15 × 8 |
 | 16 to 66 | Camera board, 50 × 14.4 × 1.0. Chip side towards the outer wall | | |
 | 68 to 95 | Speaker chamber, speaker centre at 83 | 68 to 95 | The same, mirrored |
 | 95 to 105 | Taper to 9 high × 7 thick | 95 to 105 | The same |
@@ -81,6 +81,13 @@ A flat flexible strip lies in a groove on the back of the front, follows the bro
 | `STOP` | controller | Close the clip. The camera stays ready for 20 s |
 | `START` | controller | Record again while still ready |
 | `OFF` | controller | Close everything and answer `SAFE` |
+
+Timing:
+
+- `STOP`, `OFF` and `START` are repeated every second until they are answered. The camera must take repeats without harm.
+- After power-on `REC` is due within 6 s. If it does not come, the controller switches the camera off and on once, then gives up with an error tone.
+- `SAVED` is due 8 s after `STOP`, `SAFE` 5 s after `OFF`. After that the power goes off anyway.
+- No `STAT` for 16 s means the camera hangs, and the power goes off. A `STAT` of 80 °C or more ends the clip.
 
 ## Pins
 
