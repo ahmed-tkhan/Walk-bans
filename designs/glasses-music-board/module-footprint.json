@@ -1,0 +1,501 @@
+{
+ "part": "IDC777-1",
+ "source": "IDC777-1 data sheet, August 2025, pages 4, 5, 6-7 and 8",
+ "units": "mm",
+ "view": "from the top of the module; origin at the centre of the outline; x to the right, y up; antenna end at -x",
+ "body": {
+  "length_x": 22.2,
+  "width_y": 11.8,
+  "height": 3.2,
+  "tolerance_plus": 0.5
+ },
+ "antenna_keepout_all_layers": {
+  "x_min": -11.1,
+  "x_max": -6.66,
+  "y_min": -5.9,
+  "y_max": 2.1,
+  "note": "8 x 4.44 mm; also no metal outward of it"
+ },
+ "pads": [
+  {
+   "pad": "1",
+   "name": "GND",
+   "x": -6.0,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "2",
+   "name": "PIO_34",
+   "x": -5.2,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "3",
+   "name": "PIO_35",
+   "x": -4.4,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "4",
+   "name": "PIO_32",
+   "x": -3.6,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "5",
+   "name": "PIO_29",
+   "x": -2.8,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "6",
+   "name": "PIO_31",
+   "x": -2.0,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "7",
+   "name": "PIO_26",
+   "x": -1.2,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "8",
+   "name": "PIO_30",
+   "x": -0.4,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "9",
+   "name": "PIO_33",
+   "x": 0.4,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "10",
+   "name": "USB_N",
+   "x": 1.2,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "11",
+   "name": "USB_P",
+   "x": 2.0,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "12",
+   "name": "GND",
+   "x": 2.8,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "13",
+   "name": "SYS_CTRL",
+   "x": 3.6,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "14",
+   "name": "AIO1",
+   "x": 4.4,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "15",
+   "name": "AIO2",
+   "x": 5.2,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "16",
+   "name": "AIO3",
+   "x": 6.0,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "17",
+   "name": "AIO0",
+   "x": 6.8,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "18",
+   "name": "GND",
+   "x": 7.6,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "19",
+   "name": "GND",
+   "x": 8.4,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "20",
+   "name": "AIO4",
+   "x": 9.2,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "21",
+   "name": "GND",
+   "x": 10.0,
+   "y": -5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "22",
+   "name": "GND",
+   "x": 11.0,
+   "y": -4.8,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "23",
+   "name": "PIO_3",
+   "x": 11.0,
+   "y": -4.0,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "24",
+   "name": "PIO_6",
+   "x": 11.0,
+   "y": -3.2,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "25",
+   "name": "PIO_5",
+   "x": 11.0,
+   "y": -2.4,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "26",
+   "name": "PIO_48",
+   "x": 11.0,
+   "y": -1.6,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "27",
+   "name": "GND",
+   "x": 11.0,
+   "y": -0.8,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "28",
+   "name": "CHG_EXT",
+   "x": 11.0,
+   "y": 0.0,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "29",
+   "name": "VCHG",
+   "x": 11.0,
+   "y": 0.8,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "30",
+   "name": "VBAT_SENSE",
+   "x": 11.0,
+   "y": 1.6,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "31",
+   "name": "VBAT",
+   "x": 11.0,
+   "y": 2.4,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "32",
+   "name": "VDD_PADS",
+   "x": 11.0,
+   "y": 3.2,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "33",
+   "name": "VCHG_SENSE",
+   "x": 11.0,
+   "y": 4.0,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "34",
+   "name": "GND",
+   "x": 11.0,
+   "y": 4.8,
+   "width": 1.0,
+   "height": 0.6
+  },
+  {
+   "pad": "35",
+   "name": "GND",
+   "x": 10.0,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "36",
+   "name": "RST#",
+   "x": 9.2,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "37",
+   "name": "UART_CTS",
+   "x": 8.4,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "38",
+   "name": "UART_TX",
+   "x": 7.6,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "39",
+   "name": "UART_RX",
+   "x": 6.8,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "40",
+   "name": "UART_RTS",
+   "x": 6.0,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "41",
+   "name": "GND",
+   "x": 5.2,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "42",
+   "name": "SPKR_HP2_P",
+   "x": 4.4,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "43",
+   "name": "SPKR_HP2_N",
+   "x": 3.6,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "44",
+   "name": "SPKR_HP1_N",
+   "x": 2.8,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "45",
+   "name": "SPKR_HP1_P",
+   "x": 2.0,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "46",
+   "name": "MIC_BIAS",
+   "x": 1.2,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "47",
+   "name": "MIC1_N",
+   "x": 0.4,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "48",
+   "name": "MIC1_P",
+   "x": -0.4,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "49",
+   "name": "MIC2_N",
+   "x": -1.2,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "50",
+   "name": "MIC2_P",
+   "x": -2.0,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "51",
+   "name": "GND",
+   "x": -2.8,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "52",
+   "name": "PCM_SYNC",
+   "x": -3.6,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "53",
+   "name": "PCM_CLK",
+   "x": -4.4,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "54",
+   "name": "PCM_OUT",
+   "x": -5.2,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "55",
+   "name": "PCM_IN",
+   "x": -6.0,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "56",
+   "name": "GND",
+   "x": -6.8,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "57",
+   "name": "EXT_RF",
+   "x": -7.6,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "58",
+   "name": "GND",
+   "x": -8.4,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "59",
+   "name": "GND",
+   "x": -9.2,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  },
+  {
+   "pad": "60",
+   "name": "GND",
+   "x": -10.0,
+   "y": 5.8,
+   "width": 0.6,
+   "height": 1.0
+  }
+ ]
+}

@@ -150,7 +150,7 @@ static void peripherals_init(void)
     RTC.PITCTRLA = RTC_PERIOD_CYC1024_gc | RTC_PITEN_bm;   /* 1 s */
 }
 
-/* While the music module is off, both wires to it are let go. A high level
+/* While the music module is off, the wires to it are let go. A high level
    would feed the module through its input pin and drain the battery. */
 static void module_port(bool on)
 {
@@ -163,11 +163,13 @@ static void module_port(bool on)
         PORTB.OUTSET = TXM_PIN;
         PORTB.DIRSET = TXM_PIN;
         PORTB.PIN3CTRL = PORT_PULLUPEN_bm;
+        PORTC.PIN3CTRL = 0;
         USART0.CTRLB = USART_RXEN_bm | USART_TXEN_bm;
     } else {
         USART0.CTRLB = 0;
         PORTB.DIRCLR = TXM_PIN;
         PORTB.PIN3CTRL = PORT_ISC_INPUT_DISABLE_gc;
+        PORTC.PIN3CTRL = PORT_ISC_INPUT_DISABLE_gc;    /* its level is unknown then */
     }
 }
 

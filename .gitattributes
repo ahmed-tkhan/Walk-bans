@@ -10,3 +10,6 @@
 *.zip    binary
 *.pdf    binary
 *.png    binary
+# These run on Linux: a Windows line ending breaks them
+software/glasses-camera/** text eol=lf
+software/glasses-controller/** text eol=lf

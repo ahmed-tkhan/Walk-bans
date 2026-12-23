@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+// Additions to the kit's device tree for the recorder: serial line to the controller and
+// motion sensor. Pins as in research/glasses/architecture.md. The bench camera (SC3336) is
+// already in the kit's tree, the camera of the glasses is in gc2053.dtsi.
+
+&uart3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart3m1_xfer>;
+};
+
+&i2c3 {
+	status = "okay";
+	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3m1_xfer>;
+
+	imu@6a {
+		compatible = "st,lsm6ds3tr-c";
+		reg = <0x6a>;
+		interrupt-parent = <&gpio1>;
+		interrupts = <RK_PC6 IRQ_TYPE_LEVEL_HIGH>;	/* pin 52 */
+	};
+};

@@ -32,6 +32,7 @@ Every action of the architecture page, every LINK message and error, lost and wr
 
 - Pull-downs on PB0, PB1, PB4 keep camera, amplifier and module quiet while the pins float; nothing may pull RST# low.
 - LINK one-wire open-drain setup; VDD must be at least 3.0 V for the ADC reference.
+- The module starts by itself when the battery is connected. The controller greets it, writes the settings into a new one, and switches it off.
 - Music module: command spelling is from its manual. Check setup, the "Ready" line, boot by SYS_CTRL, POWER OFF OFF, pin 4, tone loudness. TONE_MS and the boot wait are guesses.
 - The module is off unless music plays, so a tone during a silent recording waits for it to boot (about 1 s guessed), and the phone may reconnect meanwhile.
 - Battery thresholds (voltage sags under load) and HOT_C must be set by measurement.

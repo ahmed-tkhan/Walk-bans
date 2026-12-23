@@ -229,15 +229,27 @@ static void step(void)
 
 static void run(uint32_t ms) { for (uint32_t t = 0; t < ms; t += TICK_MS) step(); }
 
-static void reset(void)
+/* The battery is connected. The module starts by itself, as its data sheet says. */
+static void power_up(const char *name)
 {
     memset(&w, 0, sizeof w);
     w.in.batt_mv = 4000;
     w.in.stat1 = w.in.stat2 = true;
     w.temp = 40;
-    strcpy(w.name, MODULE_NAME);
+    strcpy(w.name, name);
+    w.mod_on = true;
+    later(w.mod_q, 600, "Ready");
     app_init(&w.app);
-    run(100);
+}
+
+/* Everything is off and has settled. */
+#define SETTLED 3000
+static void reset(void)
+{
+    power_up(MODULE_NAME);
+    run(SETTLED);
+    w.cmds[0] = 0;
+    w.writes = w.boots = 0;
 }
 
 static void record(void) { w.in.link_low = true; run(150); w.in.link_low = false; run(100); }
@@ -256,7 +268,7 @@ static void test_record_and_stop(void)
     CHECK(w.vcam && app_state(&w.app) == APP_CAMERA_STARTING);
     run(3000);
     CHECK(app_state(&w.app) == APP_RECORDING && w.led);
-    CHECK(w.tones[TONE_START] == 1 && w.tone_at < 3600);
+    CHECK(w.tones[TONE_START] == 1 && w.tone_at < SETTLED + 3500);
     run(30000);
     CHECK(app_state(&w.app) == APP_RECORDING && !w.amp && !w.mod_on);
     record();
@@ -331,6 +343,28 @@ static void test_music_on_off_pair_and_clicks(void)
     w.cmds[0] = 0;
     hold(1, 6300);                          /* while on: pairs, stays on */
     CHECK(app_state(&w.app) == APP_MUSIC && strstr(w.cmds, "DISCOVERABLE ON\r"));
+}
+
+static void test_module_starts_with_the_battery(void)
+{
+    power_up(MODULE_NAME);
+    run(500);
+    CHECK(w.mod_on && !app_can_sleep(&w.app));
+    run(2500);
+    CHECK(!w.mod_on && w.writes == 0 && app_can_sleep(&w.app));
+    CHECK(strstr(w.cmds, "POWER OFF OFF\r") != NULL && !w.amp);
+    power_up("AA-010209");                  /* new: settings first, then off */
+    run(6000);
+    CHECK(!w.mod_on && w.writes == 1 && !strcmp(w.name, "Glasses") && app_can_sleep(&w.app));
+    power_up(MODULE_NAME);                  /* the chip restarted during music */
+    memset(w.mod_q, 0, sizeof w.mod_q);
+    run(8000);
+    CHECK(!w.mod_on && app_can_sleep(&w.app));
+    power_up(MODULE_NAME);                  /* pressed while it still starts */
+    run(200);
+    hold(1, 2300);
+    run(3000);
+    CHECK(w.mod_on && w.app.music.state == MOD_READY && w.tones[TONE_ON] == 1);
 }
 
 static void test_new_module_is_set_up_once(void)
@@ -629,6 +663,7 @@ int main(void)
     test_record_again_while_ready();
     test_press_while_closing_restarts();
     test_music_on_off_pair_and_clicks();
+    test_module_starts_with_the_battery();
     test_new_module_is_set_up_once();
     test_module_already_on_and_module_dead();
     test_usb();

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Takes the place of the kit's S21appinit, after its partitions are mounted:
+# only what the camera needs, then the recorder.
+[ "$1" = start ] || { killall recorder 2>/dev/null; exit 0; }
+KO=/oem/usr/ko
+CONF=/etc/recorder.conf
+[ -f $CONF ] && . $CONF
+m() { [ -f "$KO/$1.ko" ] && { f=$1; shift; insmod "$KO/$f.ko" "$@"; }; }
+
+
+for i in rk_dvbm videobuf2-memops videobuf2-common videobuf2-v4l2 videobuf2-vmalloc videobuf2-cma-sg \
+         "${SENSOR:-sc3336}" video_rkcif video_rkisp phy-rockchip-csi2-dphy-hw phy-rockchip-csi2-dphy; do
+    m "$i"
+done
+echo 1 > /sys/module/video_rkcif/parameters/clr_unready_dev
+echo 1 > /sys/module/video_rkisp/parameters/clr_unready_dev
+m rga3
+m mpp_vcodec
+m snd-soc-rv1106
+( cd $KO && m rockit mcu_fw_path=./hpmcu_wrap.bin mcu_fw_addr=0xff6fe000 isp_max_h=${SENSOR_H:-1296} )
+modprobe st_lsm6dsx_i2c 2>/dev/null || { m st_lsm6dsx; m st_lsm6dsx_i2c; }
+
+export LD_LIBRARY_PATH=/oem/usr/lib
+/usr/bin/recorder >/tmp/recorder.log 2>&1 &

@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+// Camera of the glasses' own board, GC2053, in place of the cameras in the kit's tree.
+// Pins as in research/glasses/architecture.md: reset GPIO3_C5 (pin 2), supply request
+// GPIO3_C6 (pin 3, also switches the recording light). The sleep pin is wired to ground.
+// The module and lens names choose the kit's tuning file gc2053_CMK-OT2274-V10_28IRC-F20.
+#include <dt-bindings/gpio/gpio.h>
+
+&sc3336 { status = "disabled"; };
+&sc4336 { status = "disabled"; };
+&sc530ai { status = "disabled"; };
+
+&csi_dphy_input0 {
+	remote-endpoint = <&gc2053_out>;
+};
+
+&i2c4 {
+	gc2053: gc2053@37 {
+		compatible = "galaxycore,gc2053";
+		status = "okay";
+		reg = <0x37>;
+		clocks = <&cru MCLK_REF_MIPI0>;
+		clock-names = "xvclk";
+		reset-gpios = <&gpio3 RK_PC5 GPIO_ACTIVE_LOW>;
+		power-gpios = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&mipi_refclk_out0>;
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "CMK-OT2274-V10";
+		rockchip,camera-module-lens-name = "28IRC-F20";
+		port {
+			gc2053_out: endpoint {
+				remote-endpoint = <&csi_dphy_input0>;
+				data-lanes = <1 2>;
+			};
+		};
+	};
+};

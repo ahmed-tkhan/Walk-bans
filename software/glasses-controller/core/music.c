@@ -15,6 +15,11 @@ static const char *const TONES[] = {
 void music_init(music_t *m)
 {
     memset(m, 0, sizeof *m);
+    /* The module starts by itself when the battery is connected, and it may
+       still be on after a restart of this chip. So greet it like a starting
+       module: a new one gets its settings, then it is switched off. */
+    m->state = MOD_BOOT;
+    m->timer = BOOT_WAIT_MS;
 }
 
 static void go(music_t *m, mod_state_t state, uint16_t ms)
