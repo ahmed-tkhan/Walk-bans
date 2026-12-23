@@ -77,12 +77,16 @@ The Pi's antenna sits under the front edge of this board. Every layer is kept fr
 
 Everything else may be autorouted after placement.
 
-## Schematic plan
+## Schematic
 
-One page per block group, signals joined by name:
+Seven pages, signals joined by name:
 
-1. Power: input, current monitor, camera supply
-2. Pi: header, console, beacon, button
-3. Audio codec: regulators, clock, codec, microphones
-4. Amplifiers: both amplifiers and the audio connector
-5. Ethernet: RTL8152B, magnetics, camera connector, USB
+| Page | Holds |
+| --- | --- |
+| 1_Power | Input, current monitor, camera supply |
+| 2_Pi | Header, console, beacon, button, status LED |
+| 3_Codec | Codec, its regulators and clock |
+| 4_Microphones | Microphone inputs, amplifier output filters, audio connector |
+| 5_Amplifiers | Both speaker amplifiers |
+| 6_Ethernet | RTL8152B, crystal, straps, supplies |
+| 7_CameraUSB | Magnetics, camera connector, USB connector |

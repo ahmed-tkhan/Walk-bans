@@ -9,7 +9,7 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | Step | State |
 | --- | --- |
 | Brief, topology, parts | Drafted. The [brief](research/pack-board/brief.md#decisions-still-open) lists five open decisions |
-| Schematic | In progress |
+| Schematic | Drawn. The netlist matches [spec.py](designs/pack-board/spec.py) and the electrical rule check is clean. [Page images](designs/pack-board/evidence/schematic/) |
 | PCB | Not started |
 | Tested on hardware | No |
 | Ordered | No |
@@ -20,6 +20,8 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | --- | --- |
 | [research/pack-board/](research/pack-board/) | [Brief](research/pack-board/brief.md), [topology](research/pack-board/topology.md), [parts](research/pack-board/parts.md) |
 | [designs/pack-board/spec.py](designs/pack-board/spec.py) | Every part, pin and net. The schematic is drawn from this file and checked against it |
+| [designs/pack-board/schematic.py](designs/pack-board/schematic.py) | Where each part and wire goes on the schematic |
+| [designs/pack-board/evidence/](designs/pack-board/evidence/) | Check results and page images |
 | [New Project_2026-12-22_18-10-27/](New%20Project_2026-12-22_18-10-27/) | The EasyEDA Pro project. Open the `.eprj3` file |
 
 Close the project in EasyEDA before switching Git branches. EasyEDA keeps the folder in sync with the open project, so files that change underneath it can be overwritten.

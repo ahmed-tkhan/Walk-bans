@@ -1,0 +1,41 @@
+{
+ "source": "EasyEDA Pro 4.1.128, 2026-12-22",
+ "sch_Drc.check": [],
+ "checkComponentOverlaps": {
+  "1_Power": {
+   "checked": 34,
+   "overlaps": [],
+   "unchecked": []
+  },
+  "2_Pi": {
+   "checked": 22,
+   "overlaps": [],
+   "unchecked": []
+  },
+  "3_Codec": {
+   "checked": 27,
+   "overlaps": [],
+   "unchecked": []
+  },
+  "4_Microphones": {
+   "checked": 29,
+   "overlaps": [],
+   "unchecked": []
+  },
+  "5_Amplifiers": {
+   "checked": 21,
+   "overlaps": [],
+   "unchecked": []
+  },
+  "6_Ethernet": {
+   "checked": 27,
+   "overlaps": [],
+   "unchecked": []
+  },
+  "7_CameraUSB": {
+   "checked": 11,
+   "overlaps": [],
+   "unchecked": []
+  }
+ }
+}

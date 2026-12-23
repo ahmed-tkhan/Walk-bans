@@ -1,0 +1,6 @@
+Project folder: New Project_2026-12-22_18-10-27/ (open the .eprj3 file in EasyEDA Pro 4.1.128 or newer)
+Project id: 0ab8c0eb534a0fe995f710958dc8c9c2217e6cfbdfda0c09c8b61ef2be281f24
+Board: Board1
+Schematic: Schematic1, 7 pages
+PCB: PCB1
+Evidence: designs/pack-board/evidence/

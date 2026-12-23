@@ -31,19 +31,73 @@
         "name": "Schematic1",
         "board": "948b04c0ff08e682",
         "source": "",
-        "version": "1797981141155",
-        "updateTime": 1797981141155
+        "version": "1797985721925",
+        "updateTime": 1797985721925
       }
     },
     "sheets": {
       "8970326ccac58ec1": {
         "uuid": "8970326ccac58ec1",
-        "title": "P1",
+        "title": "1_Power",
         "schematic_uuid": "1852b51a3065c47e",
         "zIndex": 1,
         "source": "",
-        "version": "1797981141155",
-        "updateTime": 1797981141155
+        "version": "1797985574805",
+        "updateTime": 1797985574805
+      },
+      "dfe93e40f28dd1b5": {
+        "uuid": "dfe93e40f28dd1b5",
+        "title": "2_Pi",
+        "schematic_uuid": "1852b51a3065c47e",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797985685280",
+        "updateTime": 1797985685280
+      },
+      "e4346dec191c0999": {
+        "uuid": "e4346dec191c0999",
+        "title": "3_Codec",
+        "schematic_uuid": "1852b51a3065c47e",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797985686016",
+        "updateTime": 1797985686016
+      },
+      "a7c388f9a42319c3": {
+        "uuid": "a7c388f9a42319c3",
+        "title": "4_Microphones",
+        "schematic_uuid": "1852b51a3065c47e",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797985686735",
+        "updateTime": 1797985686735
+      },
+      "85d6de5ffd1742fb": {
+        "uuid": "85d6de5ffd1742fb",
+        "title": "5_Amplifiers",
+        "schematic_uuid": "1852b51a3065c47e",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797985577606",
+        "updateTime": 1797985577606
+      },
+      "b22aeffe4e4614b8": {
+        "uuid": "b22aeffe4e4614b8",
+        "title": "6_Ethernet",
+        "schematic_uuid": "1852b51a3065c47e",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797985687453",
+        "updateTime": 1797985687453
+      },
+      "762ac38f35edea59": {
+        "uuid": "762ac38f35edea59",
+        "title": "7_CameraUSB",
+        "schematic_uuid": "1852b51a3065c47e",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797985721925",
+        "updateTime": 1797985721925
       }
     },
     "pcbs": {
