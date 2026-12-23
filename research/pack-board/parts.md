@@ -51,7 +51,8 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 | C11 | 10uF | CL10A106KP8NNNC | C19702 | 0603 | At the Pi's 5 V pins |
 | C12–C14 | 100nF | CL05B104KO5NNNC | C1525 | 0402 | At the Pi's 5 V pins; At the Pi's 3.3 V pin; Debounce |
 | J3 | UART | PZ254V-11-03P | C2937625 | 1x3 2.54 mm | Serial console, 3.3 V |
-| R14–R16 | 100R | 0402WGF1000TCE | C25076 | 0402 | Limits fault current on the console header; Gate resistor |
+| R14, R15, R21, R22 | 1k | 0402WGF1001TCE | C11702 | 0402 | Limits current when only one side of the console is powered; Protects the GPIO; Status LED |
+| R16 | 100R | 0402WGF1000TCE | C25076 | 0402 | Gate resistor |
 | R17 | 100k | 0402WGF1003TCE | C25741 | 0402 | Beacon stays off while the Pi boots |
 | Q1 | AO3400A | AO3400A | C20917 | SOT-23 | Beacon switch |
 | BZ1 | 5V active | MLT-9650 | C96127 | 9.6x9.6 mm | Beacon sounder, pad 1 is plus |
@@ -60,7 +61,6 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 | LED3 | white | KT-0603W | C2290 | 0603 | Beacon light |
 | LED4 | white | KT-0603W | C2290 | 0603 | Beacon light |
 | R20 | 10k | 0402WGF1002TCE | C25744 | 0402 | Button pull-up |
-| R21, R22 | 1k | 0402WGF1001TCE | C11702 | 0402 | Protects the GPIO; Status LED |
 | SW1 | button | TS-1187A-B-A-B | C318884 | 5.1x5.1 mm | User button |
 | LED5 | red | KT-0603R | C2286 | 0603 | Status, driven by the Pi |
 
