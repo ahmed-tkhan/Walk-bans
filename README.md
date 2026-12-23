@@ -1,2 +1,25 @@
 # Walk-bans
-walk bans
+
+Camera and audio glasses with the computer in a belt pack. The head unit holds a camera, two bone-conduction transducers and two microphones. A 1.5 m cable runs to the belt pack, which holds a Raspberry Pi Zero 2 W and a power bank.
+
+This repository holds the electronics. The first board is the **pack board**, which sits on the Pi and replaces the loose modules used on the bench.
+
+## Status
+
+| Step | State |
+| --- | --- |
+| Brief, topology, parts | Drafted. The [brief](research/pack-board/brief.md#decisions-still-open) lists five open decisions |
+| Schematic | In progress |
+| PCB | Not started |
+| Tested on hardware | No |
+| Ordered | No |
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| [research/pack-board/](research/pack-board/) | [Brief](research/pack-board/brief.md), [topology](research/pack-board/topology.md), [parts](research/pack-board/parts.md) |
+| [designs/pack-board/spec.py](designs/pack-board/spec.py) | Every part, pin and net. The schematic is drawn from this file and checked against it |
+| [New Project_2026-12-22_18-10-27/](New%20Project_2026-12-22_18-10-27/) | The EasyEDA Pro project. Open the `.eprj3` file |
+
+Close the project in EasyEDA before switching Git branches. EasyEDA keeps the folder in sync with the open project, so files that change underneath it can be overwritten.
