@@ -26,6 +26,7 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | [designs/pack-board/schematic.py](designs/pack-board/schematic.py) | Where each part and wire goes on the schematic |
 | [designs/pack-board/layout.py](designs/pack-board/layout.py) | Where each part goes on the board, the routes drawn by hand, and the placement checks |
 | [designs/pack-board/routes.json](designs/pack-board/routes.json) | The finished copper. [check_copper.py](designs/pack-board/check_copper.py) checks it without EasyEDA |
+| [designs/pack-board/easyeda/board.py](designs/pack-board/easyeda/board.py) | Draws the board in EasyEDA, checks it, exports the factory files, and brings changes made by hand back into routes.json |
 | [designs/pack-board/calc.py](designs/pack-board/calc.py) | Electrical calculations: currents, voltages, heat, filters. [Results](designs/pack-board/evidence/calc.txt) |
 | [designs/pack-board/impedance.py](designs/pack-board/impedance.py) | Impedance of the USB and Ethernet pairs. [Results](designs/pack-board/evidence/impedance.txt) |
 | [designs/pack-board/check_gerbers.py](designs/pack-board/check_gerbers.py) | Rebuilds the nets from the factory files and compares them with the schematic |

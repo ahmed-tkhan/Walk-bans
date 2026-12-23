@@ -59,14 +59,20 @@ R47 stays empty.
 
 ## Making the files again
 
-1. In EasyEDA, save, close the PCB tab and open it again. Straight after a large edit, EasyEDA writes the tester netlist without the names of most via nets.
-2. Run the design rule check, then export the Gerbers, the BOM, the pick-and-place file and the IPC-D-356A netlist.
-3. For the schematic PDF, export with the theme `Black on White` and the line width `Follow the Zoom Change`. The default gives lines too thin to print.
-4. Check the export from the repository root. The scripts need Python with shapely, numpy, scipy and Pillow.
+Open the project in the EasyEDA desktop program, then run this from the repository root:
 
 ```text
+python designs/pack-board/easyeda/board.py export FOLDER
 python designs/pack-board/check_gerbers.py FOLDER
 python designs/pack-board/review_layout.py FOLDER
-python designs/pack-board/check_netlist.py FILE.356a
-python designs/pack-board/assembly.py BOM.csv PICK_AND_PLACE.csv designs/pack-board/production
+python designs/pack-board/check_netlist.py FOLDER/netlist.356a
+python designs/pack-board/assembly.py FOLDER/bom.csv FOLDER/positions.csv designs/pack-board/production
 ```
+
+[board.py](../easyeda/board.py) saves the project, opens the board again, compares it with the design and runs the rule check. It writes nothing if one of those fails. Afterwards copy `gerber.zip` and `netlist.356a` over the two files here. The scripts need Python with shapely, numpy, scipy and Pillow.
+
+After changing tracks in EasyEDA, run `board.py pull` first. It brings them into [routes.json](../routes.json), which every other script reads.
+
+Exporting by hand works too, but save, close the PCB tab and open it again before the tester netlist. Straight after a large edit, EasyEDA writes it without the names of most via nets.
+
+The schematic PDF is always exported by hand, with the theme `Black on White` and the line width `Follow the Zoom Change`. The default gives lines too thin to print.
