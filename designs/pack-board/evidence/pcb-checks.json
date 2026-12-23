@@ -27,15 +27,15 @@
   "pad differences": 0
  },
  "check_copper.py": {
-  "tracks": 1413,
-  "vias": 309,
+  "tracks": 1390,
+  "vias": 376,
   "nets joined": "111 of 111, plus 2 plane nets",
   "problems": 0
  },
  "check_gerbers.py on a trial export": {
-  "plated holes": 365,
+  "plated holes": 432,
   "narrowest copper ring, mm": 0.15,
-  "pads found in the copper": 723,
+  "pads found in the copper": 724,
   "nets joined": "113 of 113",
   "copper with no net": "only the 6 screw holes and 3 fiducials, 27 pieces",
   "smallest gap on L1, mm": 0.15,
@@ -49,7 +49,7 @@
    56.5
   ],
   "copper to board edge, mm": 0.5,
-  "mask openings": 579,
+  "mask openings": 580,
   "printed area over mask openings, mm2": 0.049,
   "solder mask strips under 0.1 mm": "11, all between the USB-C pads of J1, narrowest 0.098 mm. The library footprint sets this",
   "problems": 0
