@@ -102,11 +102,11 @@ TEST_PAD = 1.0
 # Printed text that is not a part number: text, middle x, middle y, size in mil, line width in mil, rotation.
 # Size 59 gives capitals 1.0 mm tall, the smallest height JLCPCB publishes.
 LABELS = [
-    ("5V IN>", 4.65, 49.2, 59, 6, 0), ("CAM", 36.3, 54.6, 59, 6, 0), ("<AUDIO", 57.4, 55.2, 59, 6, 0), ("TO PI USB>", 32.2, 1.6, 59, 6, 0),
-    ("G", 14.86, 33.37, 59, 6, 0), ("TX", 17.4, 33.37, 59, 6, 0), ("RX", 20.4, 33.37, 59, 6, 0), ("UART", 22.15, 30.9, 59, 6, 90),
-    ("1", 6.2, 24.3, 59, 6, 0), ("2", 6.0, 28.7, 59, 6, 0), ("39", 59.3, 24.3, 59, 6, 0), ("40", 59.3, 28.7, 59, 6, 0),
-    ("VIN", 8.7, 42.4, 59, 6, 0), ("5V", 9.5, 37.3, 59, 6, 0), ("GND", 16.6, 43.85, 59, 6, 0), ("3V3", 23.25, 35.5, 59, 6, 0),
-    ("C5V", 5.1, 19.75, 59, 6, 0), ("12V", 21.1, 18.6, 59, 6, 0), ("GND", 20.7, 11.35, 59, 6, 0), ("CAMV", 20.9, 23.15, 59, 6, 0),
+    ("5V IN>", 4.65, 49.2, 59, 6, 0), ("CAM", 36.3, 54.6, 59, 6, 0), ("<AUDIO", 57.4, 55.5, 59, 6, 0), ("TO PI USB>", 32.2, 1.6, 59, 6, 0),
+    ("G", 14.86, 33.4, 59, 6, 0), ("TX", 17.4, 33.4, 59, 6, 0), ("RX", 20.4, 33.4, 59, 6, 0), ("UART", 22.15, 31.2, 59, 6, 90),
+    ("1", 6.2, 24.3, 59, 6, 0), ("2", 6.0, 28.7, 59, 6, 0), ("39", 59.3, 23.7, 59, 6, 0),
+    ("VIN", 8.7, 42.4, 59, 6, 0), ("5V", 9.5, 37.3, 59, 6, 0), ("GND", 16.6, 43.85, 59, 6, 0), ("3V3", 22.83, 36.0, 59, 6, 0),
+    ("C5V", 5.1, 19.75, 59, 6, 0), ("12V", 21.1, 18.6, 59, 6, 0), ("GND", 21.0, 11.35, 59, 6, 0), ("CAMV", 20.9, 23.15, 59, 6, 0),
     ("E3V3", 32.9, 17.6, 59, 6, 0), ("E5V", 32.5, 16.2, 59, 6, 0), ("GND", 33.3, 11.0, 59, 6, 0), ("3V3A", 55.85, 44.9, 59, 6, 90), ("1V8", 61.05, 37.5, 59, 6, 0),
     ("GND", 61.1, 46.9, 59, 6, 0), ("GND", 3.0, 21.0, 59, 6, 0), ("5V", 9.0, 4.5, 59, 6, 0), ("CAM", 13.4, 4.5, 59, 6, 0), ("ETH", 48.55, 11.65, 59, 6, 0),
     ("BEACON", 61.5, 6.8, 59, 6, 0), ("BTN", 50.8, 7.2, 59, 6, 0),
@@ -119,6 +119,7 @@ LABELS_BELOW = [                                # on the underside, readable fro
     ("SOLDER IT ON THE OTHER SIDE", 32.5, 33.6, 59, 6, 0), ("PIN 1", 6.6, 22.9, 59, 6, 0),
     ("JLCJLCJLCJLC", 32.5, 18.6, 59, 6, 0),     # JLCPCB prints its order number here when told to use the marked position
 ]
+HOLE_RING = (2.5, 0.15)                         # radius and line of the ring printed round each screw hole, both sides: an M2.5 screw head
 NUMBER_AT = {"R11": (17.0, 22.0, 0), "R12": (9.0, 20.2, 0)}      # these two choose the camera voltage: keep each number beside its part
 FIDUCIALS = [(18.4, 6.4), (8.0, 45.0), (56.8, 48.0)]      # 1.0 mm copper in a bare 2.0 mm circle
 
@@ -535,7 +536,7 @@ def draw_parts(path, scale=56):
 
 def ops():
     """Everything the editor needs, in millimetres."""
-    return {"board": BOARD, "holes": HOLES, "antenna": ANTENNA, "no_tracks": NO_TRACKS, "place": PLACE, "test": TEST, "test_pad": TEST_PAD, "fiducials": FIDUCIALS,
+    return {"board": BOARD, "holes": HOLES, "rings": [[x, y, *HOLE_RING] for x, y in HOLES], "antenna": ANTENNA, "no_tracks": NO_TRACKS, "place": PLACE, "test": TEST, "test_pad": TEST_PAD, "fiducials": FIDUCIALS,
             "tracks": hand_tracks(), "vias": HAND_VIAS, "via": VIA, "areas": AREAS,
             "pads": {r: [[p[0], p[1], p[2], spec.PARTS[r]["pins"].get(p[0], "")] for p in pads(r)] for r in PLACE}}
 

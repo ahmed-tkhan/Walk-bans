@@ -8,8 +8,8 @@ FOLDER holds the Gerber and drill files that EasyEDA exports. Copper shapes come
 those files, so the poured areas are the real ones. Tracks and vias come from routes.json.
 
 Sections: tracks, corners, planes, ground, pours, surface, decoupling, spacing, and one
-voltage drop solve per supply path. A line with a limit ends in OK or BROKEN, and the script
-exits with 1 if any limit is broken. Lines without a limit are for reading.
+voltage drop and track heating solve per supply path. A line with a limit ends in OK or BROKEN,
+and the script exits with 1 if any limit is broken. Lines without a limit are for reading.
 
 Needs shapely, numpy and scipy. Sections run side by side and take about a minute.
 """
@@ -313,6 +313,15 @@ def pours(folder, routes, copper):
     return r
 
 
+def letters(silk, tree, text, x, y, size, rot):
+    """The letters of one printed text that stand alone. One that touches other print is not found."""
+    k = size / 59
+    w, h = (0.47 * len(text) + 0.12) * k, 0.6 * k
+    area = box(x - w, y - h, x + w, y + h) if rot % 180 == 0 else box(x - h, y - w, x + h, y + w)
+    found = [silk[int(i)] for i in tree.query(area, predicate="intersects")]
+    return [s for s in found if s.centroid.within(area) and max(s.bounds[2] - s.bounds[0], s.bounds[3] - s.bounds[1]) < 1.35 * k]
+
+
 def surface(folder, routes, copper):
     r = Report("Solder mask, paste, print and test pads")
     folder = Path(folder)
@@ -342,6 +351,28 @@ def surface(folder, routes, copper):
     gaps = sorted(min((m.distance(mask[int(k)]) for k in mask_tree.query(m.buffer(0.15))), default=9) for m in marks)
     r.row("Printed shapes nearer than 0.15 mm to a mask opening", "%d of %d" % (sum(g < 0.149 for g in gaps), len(gaps)))
     r.note("of these, %d nearer than 0.06 mm and %d touching. They are part outlines from the library." % (sum(g < 0.06 for g in gaps), sum(g == 0 for g in gaps)))
+    prints = [(marks, mask, [(t, v[0], v[1], 59, v[2]) for t, v in routes["part numbers"].items()] + [(v[0], v[1], v[2], v[3], v[5]) for v in layout.LABELS]),
+              (polygons(unary_union(cg.gerber(folder / "Gerber_BottomSilkscreenLayer.GBO"))), below, [(v[0], v[1], v[2], v[3], v[5]) for v in layout.LABELS_BELOW])]
+    touching, apart, open_, small, rings = [], [], [], [], []
+    for silk, holes_in_mask, texts in prints:
+        tree, open_tree = STRtree(silk), STRtree(holes_in_mask)
+        for t, x, y, size, rot in texts:
+            mine = letters(silk, tree, t, x, y, size, rot)
+            if len(mine) != len(t.replace(" ", "")):
+                touching.append(t)
+                continue
+            whole = unary_union(mine)
+            apart.append((min((whole.distance(silk[int(k)]) for k in tree.query(whole.buffer(1)) if not any(silk[int(k)] is m for m in mine)), default=1), t))
+            open_.append((min((whole.distance(holes_in_mask[int(k)]) for k in open_tree.query(whole.buffer(1))), default=1), t))
+            b = max(mine, key=lambda m: m.area).bounds
+            small.append((max(b[2] - b[0], b[3] - b[1]) if t in ("1", "2") else (b[3] - b[1] if rot % 180 == 0 else b[2] - b[0]), t))
+        ring = 2 * layout.HOLE_RING[0] + layout.HOLE_RING[1]
+        rings.append(sum(any(abs(s.bounds[2] - s.bounds[0] - ring) < 0.02 and s.distance(Point(h)) > 2 for s in silk if s.envelope.contains(Point(h))) for h in layout.HOLES))
+    r.row("Texts with a letter touching other print", "%d of %d%s" % (len(touching), sum(len(p[2]) for p in prints), ": " + ", ".join(touching) if touching else ""), "0", not touching)
+    r.row("Text to other print, closest", "%.2f mm, %s" % min(apart))
+    r.row("Text to a solder mask opening, closest", "%.2f mm, %s" % min(open_), "0.1 mm", min(open_)[0] >= 0.1)
+    r.row("Text height, smallest", "%.2f mm, %s" % min(small), "1.0 mm", min(small)[0] >= 1)
+    r.row("Screw holes with a printed ring", "%d on top, %d below" % tuple(rings), "6 and 6", rings == [6, 6])
     pads = [(n, v[0], v[1], v[2]) for n, v in layout.TEST.items()]
     pair = min(math.dist(a[2:], b[2:]) for i, a in enumerate(pads) for b in pads[i + 1:])
     r.row("Test pads, closest two", "%.1f mm" % pair, "1.27 mm", pair >= 1.27)
@@ -427,12 +458,13 @@ def spacing(folder, routes, copper):
     return r
 
 
-# -- voltage drop -------------------------------------------------------------
+# -- voltage drop and track heating -------------------------------------------
 
 RHO = 1.72e-5 * 1.2                                    # ohm mm, copper at about 70 degrees C
 THICK = {1: 0.035, 2: 0.0152, 3: 0.0152, 4: 0.035}     # finished copper of JLC04161H-3313, mm
 DEPTH = {1: 0.0, 2: 0.134, 3: 1.449, 4: 1.584}         # middle of each layer
 PLATING = 0.018
+SPREAD, SINK = 0.39, 0.0003 / 0.0994                   # W/mm K along copper, W/mm2 K through 0.0994 mm of FR-4 at an assumed 0.3 W/m K
 PATHS = {  # name: [(title, net, source pad, {load pad: amps}, cell size)]; everything at its maximum at once
     "drop: input": [("USB-C to fuse", "VBUS_IN", "F1.1", {"J1.A4B9": 1.65, "J1.B4A9": 1.65}, 0.05),
                     ("Fuse to shunt", "VBUS_F", "F1.2", {"R3.1": 3.3}, 0.05),
@@ -520,21 +552,85 @@ def solve(routes, copper, net, terminals, cell):
     volts = np.zeros(count)
     volts[keep] = sl.spsolve(matrix[keep][:, keep].tocsc(), amps[keep], permc_spec="MMD_AT_PLUS_A")
     lost = [name for name, k in node.items() if part[k] != part[start]]
-    return {name: abs(volts[k]) for name, k in node.items()}, [(abs(volts[a] - volts[b]) * g, x, y) for a, b, g, x, y in barrels], lost
+    warm = []
+    for l, index in grid.items():                          # heat made in each cell, spread along the copper, sunk into the next layer
+        first, size = index[index >= 0].min(), int((index >= 0).sum())
+        made, I, J = np.zeros(size), [], []
+        for a, b in ((index[:, :-1], index[:, 1:]), (index[:-1], index[1:])):
+            both = (a >= 0) & (b >= 0)
+            a, b = a[both] - first, b[both] - first
+            half = (volts[a + first] - volts[b + first]) ** 2 * THICK[l] / RHO / 2
+            made += np.bincount(a, half, size) + np.bincount(b, half, size)
+            I.append(a)
+            J.append(b)
+        i, j = np.concatenate(I), np.concatenate(J)
+        g = np.full(len(i), SPREAD * THICK[l])
+        heat = sp.coo_matrix((np.r_[g, g, -g, -g], (np.r_[i, j, i, j], np.r_[i, j, j, i])), shape=(size, size)).tocsr() + sp.identity(size) * SINK * cell ** 2
+        rise = sl.cg(heat, made)[0]
+        spot = np.argwhere(index == first + int(rise.argmax()))[0]
+        warm.append((float(rise.max()), l, xs[spot[1]], ys[spot[0]]))
+    return {name: abs(volts[k]) for name, k in node.items()}, [(abs(volts[a] - volts[b]) * g, x, y) for a, b, g, x, y in barrels], lost, max(warm)
+
+
+def neck(routes, copper, net, a, b):
+    """Narrowest width on the widest route between two pads: the widest disc that can slide from one to the other.
+    Only copper within 6 mm of the box around both pads counts."""
+    area = box(*unary_union([a[1], b[1]]).bounds).buffer(6, join_style="mitre")
+    own = {l: polygons(unary_union([s.intersection(area) for s in of_net(copper, l, net)])) for l in cc.ALL}
+    vias = [Point(v[1], v[2]).buffer(v[3] / 2) for v in routes["vias"] if v[0] == net]
+
+    def fits(w):
+        pieces = [(l, p) for l in cc.ALL for s in own[l] for p in polygons(s.buffer(1e-4 - w / 2))]
+        parent, tree = list(range(len(pieces) + len(vias) + 2)), STRtree([p for _, p in pieces])
+
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+
+        for n, (layers, shape) in enumerate([a, b] + [(cc.ALL, v) for v in vias], len(pieces)):
+            for k in tree.query(shape.buffer(w / 2 + 1e-3), predicate="intersects"):
+                if pieces[int(k)][0] in layers:
+                    parent[find(int(k))] = find(n)
+        return find(len(pieces)) == find(len(pieces) + 1)
+
+    low, high = 0.05, 4.0
+    while high - low > 0.01:
+        low, high = ((low + high) / 2, high) if fits((low + high) / 2) else (low, (low + high) / 2)
+    return low
+
+
+def ipc_2152(amps, width, layer=1):
+    """Temperature rise of a long track in still air with no plane near it, from a published fit of the standard's general chart
+    (smps.us/pcb-calculator.html)."""
+    area, low, high = width * THICK[layer] / 0.0254 ** 2, 0.01, 1000.0
+    for _ in range(50):
+        t = math.sqrt(low * high)
+        low, high = (t, high) if (117.555 * t ** -0.913 + 1.15) * amps ** (0.84 * t ** -0.108 + 1.159) > area else (low, t)
+    return low
 
 
 def drops(name, folder, routes, copper):
-    r = Report("Voltage drop: " + name.split(": ")[1])
+    r = Report("Voltage drop and track heating: " + name.split(": ")[1])
     for title, net, source, loads, cell in PATHS[name]:
         def terminal(pin, amps):
             ref, num = pin.split(".")
             pad = next(p for p in layout.pads(ref) if p[0] == num)
             return pin, cc.ALL if pad[7] else (1,), shape_of(pad), amps
-        volts, barrels, lost = solve(routes, copper, net, [terminal(source, 0)] + [terminal(k, a) for k, a in loads.items()], cell)
+        ends = [terminal(source, 0)] + [terminal(k, a) for k, a in loads.items()]
+        volts, barrels, lost, (rise, l, x, y) = solve(routes, copper, net, ends, cell)
         r.row("%s, %.2f A" % (title, sum(loads.values())), "%.1f mV, %.0f mW" % (1e3 * max(volts[k] for k in loads), 1e3 * sum(volts[k] * a for k, a in loads.items())),
               "every pad joined", not lost)
         if barrels and max(barrels)[0] > 0.05:
             r.row("  busiest via", "%.2f A at (%.1f, %.1f)" % max(barrels), "1 A", max(barrels)[0] <= 1)
+        r.row("  warmest copper, above the plane next to it", "%.1f °C, L%d at (%.1f, %.1f)" % (rise, l, x, y), "10 °C", rise <= 10)
+        big = max((e for e in ends[1:] if len(e[1]) == 1), key=lambda e: e[3], default=None)
+        if big and net != "GND":
+            w = neck(routes, copper, net, ends[0][1:3], big[1:3])
+            r.row("  narrowest copper on the way to %s" % big[0], "%.2f mm for %.2f A" % (w, big[3]))
+            t = ipc_2152(big[3], w)
+            r.note("  By IPC-2152 a long track that wide, in open air with no plane, warms by %s °C." % ("%.0f" % t if t >= 1 else "under 1"))
     return r
 
 

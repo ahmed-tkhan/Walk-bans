@@ -71,8 +71,13 @@ Solder mask, paste, print and test pads
   U8 heat pad, share covered with paste                100 %
   U9 heat pad, share covered with paste                100 %
   Over 80 %: ask the assembler to window the opening. The library footprint sets it, and EasyEDA does not keep a change made on the board.
-  Printed shapes nearer than 0.15 mm to a mask opening 367 of 793
-  of these, 32 nearer than 0.06 mm and 5 touching. They are part outlines from the library.
+  Printed shapes nearer than 0.15 mm to a mask opening 367 of 799
+  of these, 31 nearer than 0.06 mm and 4 touching. They are part outlines from the library.
+  Texts with a letter touching other print             0 of 125                           0                      OK
+  Text to other print, closest                         0.09 mm, R21
+  Text to a solder mask opening, closest               0.10 mm, U3                        0.1 mm                 OK
+  Text height, smallest                                1.04 mm, KEEP METAL AWAY           1.0 mm                 OK
+  Screw holes with a printed ring                      6 on top, 6 below                  6 and 6                OK
   Test pads, closest two                               1.5 mm                             1.27 mm                OK
   Test pads, closest to the board edge                 1.7 mm, TP14
   Supply test pad to a ground test pad, farthest       10.0 mm, TP13                      10 mm                  OK
@@ -113,39 +118,79 @@ Pairs, clocks and quiet nets
   Clock and data tracks to the board edge              4.6 mm, I2S_DOUT                   3 mm                   OK
   Lengths: I2S_BCLK 55.9 mm, I2S_WCLK 17.3 mm, I2S_DOUT 15.1 mm, ETH_X1 8.2 mm, COD_DIN 7.7 mm, ETH_X2 5.9 mm, CAM_SW 4.6 mm, I2S_DIN 2.8 mm, MCLK 2.5 mm, COD_BCLK 2.1 mm, COD_WCLK 1.9 mm, COD_DOUT 1.8 mm, OSC_OUT 1.8 mm
 
-Voltage drop: input
--------------------
+Voltage drop and track heating: input
+-------------------------------------
   USB-C to fuse, 3.30 A                                3.3 mV, 11 mW                      every pad joined       OK
+    warmest copper, above the plane next to it         0.3 °C, L1 at (9.7, 48.7)          10 °C                  OK
+    narrowest copper on the way to J1.A4B9             0.61 mm for 1.65 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 12 °C.
   Fuse to shunt, 3.30 A                                1.2 mV, 4 mW                       every pad joined       OK
+    warmest copper, above the plane next to it         0.1 °C, L1 at (12.6, 41.0)         10 °C                  OK
+    narrowest copper on the way to R3.1                1.79 mm for 3.30 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 14 °C.
   Camera switch to boost, 1.31 A                       1.0 mV, 1 mW                       every pad joined       OK
+    warmest copper, above the plane next to it         0.1 °C, L1 at (5.2, 14.7)          10 °C                  OK
+    narrowest copper on the way to L1.1                0.64 mm for 1.30 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 7 °C.
   Boost to its link, 0.46 A                            1.0 mV, 0 mW                       every pad joined       OK
+    warmest copper, above the plane next to it         0.0 °C, L1 at (15.4, 21.4)         10 °C                  OK
+    narrowest copper on the way to R11.1               1.20 mm for 0.46 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by under 1 °C.
 
-Voltage drop: camera
---------------------
+Voltage drop and track heating: camera
+--------------------------------------
   5 V link to the camera, 1.30 A                       41.5 mV, 54 mW                     every pad joined       OK
     busiest via                                        0.46 A at (11.4, 21.9)             1 A                    OK
+    warmest copper, above the plane next to it         0.5 °C, L4 at (34.9, 25.1)         10 °C                  OK
+    narrowest copper on the way to J4.1                0.44 mm for 0.65 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 2 °C.
   12 V link to the camera, 0.46 A                      14.7 mV, 7 mW                      every pad joined       OK
     busiest via                                        0.20 A at (11.4, 21.9)             1 A                    OK
+    warmest copper, above the plane next to it         0.1 °C, L4 at (34.9, 25.1)         10 °C                  OK
+    narrowest copper on the way to J4.1                0.44 mm for 0.23 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by under 1 °C.
 
-Voltage drop: 5 V
------------------
+Voltage drop and track heating: 5 V
+-----------------------------------
   Shunt to every 5 V load, 3.31 A                      9.2 mV, 24 mW                      every pad joined       OK
     busiest via                                        0.79 A at (12.6, 35.5)             1 A                    OK
+    warmest copper, above the plane next to it         0.1 °C, L1 at (11.5, 36.7)         10 °C                  OK
+    narrowest copper on the way to U2.5                0.43 mm for 1.31 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 11 °C.
 
-Voltage drop: ground
---------------------
+Voltage drop and track heating: ground
+--------------------------------------
   Every load back to USB-C, 3.29 A                     3.7 mV, 12 mW                      every pad joined       OK
     busiest via                                        0.58 A at (29.2, 50.0)             1 A                    OK
+    warmest copper, above the plane next to it         0.4 °C, L1 at (16.1, 49.9)         10 °C                  OK
 
-Voltage drop: speakers
-----------------------
+Voltage drop and track heating: speakers
+----------------------------------------
   Amplifier to filter, 0.50 A                          1.6 mV, 1 mW                       every pad joined       OK
+    warmest copper, above the plane next to it         0.1 °C, L1 at (44.7, 41.0)         10 °C                  OK
+    narrowest copper on the way to FB6.1               0.40 mm for 0.50 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 1 °C.
   Speaker, left +, 0.50 A                              4.9 mV, 2 mW                       every pad joined       OK
+    warmest copper, above the plane next to it         0.2 °C, L1 at (46.6, 46.8)         10 °C                  OK
+    narrowest copper on the way to J5.6                0.45 mm for 0.50 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 1 °C.
   Speaker, left -, 0.50 A                              4.4 mV, 2 mW                       every pad joined       OK
+    warmest copper, above the plane next to it         0.2 °C, L1 at (44.2, 47.7)         10 °C                  OK
+    narrowest copper on the way to J5.7                0.49 mm for 0.50 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 1 °C.
   Speaker, right +, 0.50 A                             6.7 mV, 3 mW                       every pad joined       OK
     busiest via                                        0.50 A at (42.0, 47.7)             1 A                    OK
+    warmest copper, above the plane next to it         0.2 °C, L4 at (40.1, 46.3)         10 °C                  OK
+    narrowest copper on the way to J5.8                0.50 mm for 0.50 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 1 °C.
   Speaker, right -, 0.50 A                             7.7 mV, 4 mW                       every pad joined       OK
     busiest via                                        0.50 A at (42.3, 52.7)             1 A                    OK
+    warmest copper, above the plane next to it         0.2 °C, L4 at (38.2, 48.4)         10 °C                  OK
+    narrowest copper on the way to J5.9                0.50 mm for 0.50 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 1 °C.
   Boost switch node, 1.40 A                            1.7 mV, 2 mW                       every pad joined       OK
+    warmest copper, above the plane next to it         0.2 °C, L1 at (11.2, 14.5)         10 °C                  OK
+    narrowest copper on the way to L1.2                0.80 mm for 1.40 A
+    By IPC-2152 a long track that wide, in open air with no plane, warms by 6 °C.
 
 0 limits broken
