@@ -77,7 +77,9 @@ The Pi's antenna sits under the front edge of this board. Every layer is kept fr
 | USB pair, 90 Ω | 0.15 mm traces, 0.18 mm gap. Computed 90.7 Ω |
 | Ethernet pairs, 100 Ω | 0.13 mm traces, 0.20 mm gap. Computed 98 Ω |
 
-The impedances come from my own field solver, fed with the layer thicknesses and dielectric constants JLCPCB publishes for this stackup. Confirm both in [JLCPCB's calculator](https://jlcpcb.com/pcb-impedance-calculator) before ordering, and order with impedance control.
+The impedances come from my own field solver, fed with the layer thicknesses and dielectric constants JLCPCB publishes for this stackup. Confirm both in [JLCPCB's calculator](https://jlcpcb.com/pcb-impedance-calculator) before ordering, and ask for this stackup in the order.
+
+JLCPCB's [Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) takes standard stackups only. Its calculator lists JLC04161H-3313 as an ordinary option with no surcharge, so it should qualify, but JLCPCB does not say so outright. If it is refused, take the default JLC04161H-7628. Nothing on the board has to change: the pairs become 111 Ω and 119 Ω, and they are so short (9 mm and 40 mm) that the reflection stays below −26 dB.
 
 The Ethernet traces are 0.13 mm wide, narrower than the 0.15 mm used elsewhere, because the pairs have to pass between the header's pins. EasyEDA's JLCPCB rule set for multilayer boards allows 0.102 mm.
 

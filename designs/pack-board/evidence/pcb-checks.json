@@ -18,17 +18,40 @@
  "design rule check": {
   "state": "passed",
   "errors": 0,
-  "rules that could not run": 0
+  "rules that could not run": 0,
+  "not covered by it": "EasyEDA's rule groups for silkscreen, solder mask and hole analysis are empty. check_gerbers.py covers part of that"
  },
  "board read back against the design": {
   "tracks and vias": "equal to routes.json",
-  "pads compared with spec.py": 556,
+  "pads compared with spec.py and layout.py": 556,
   "pad differences": 0
  },
  "check_copper.py": {
-  "tracks": 1418,
-  "vias": 321,
+  "tracks": 1413,
+  "vias": 309,
   "nets joined": "111 of 111, plus 2 plane nets",
+  "problems": 0
+ },
+ "check_gerbers.py on a trial export": {
+  "plated holes": 365,
+  "narrowest copper ring, mm": 0.15,
+  "pads found in the copper": 723,
+  "nets joined": "113 of 113",
+  "copper with no net": "only the 6 screw holes and 3 fiducials, 27 pieces",
+  "smallest gap on L1, mm": 0.15,
+  "smallest gap on L2, mm": 0.162,
+  "smallest gap on L3, mm": 0.162,
+  "smallest gap on L4, mm": 0.15,
+  "board, mm": [
+   0.0,
+   0.0,
+   65.0,
+   56.5
+  ],
+  "copper to board edge, mm": 0.5,
+  "mask openings": 579,
+  "printed area over mask openings, mm2": 0.049,
+  "solder mask strips under 0.1 mm": "11, all between the USB-C pads of J1, narrowest 0.098 mm. The library footprint sets this",
   "problems": 0
  }
 }

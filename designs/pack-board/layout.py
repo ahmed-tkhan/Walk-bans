@@ -2,6 +2,7 @@
 
     python designs/pack-board/layout.py                 check the placement
     python designs/pack-board/layout.py --png FILE      also draw it
+    python designs/pack-board/layout.py --parts FILE    draw the assembly drawing
     python designs/pack-board/layout.py --ops FILE      write it for the EasyEDA scripts
 
 Millimetres, origin at the bottom left corner, seen from the top. Rotation is
@@ -34,7 +35,7 @@ PLACE = {
     "F1": (12.5, 44.3, 270), "D1": (5.2, 44.9, 90), "R3": (12.5, 38.6, 270), "R1": (13.45, 48.0, 180), "R2": (11.2, 48.0, 0),
     "R4": (15.0, 39.7, 0), "R5": (15.0, 37.5, 0), "C1": (16.72, 38.6, 270), "U1": (19.6, 38.6, 180), "C2": (18.4, 35.9, 180),
     "C3": (4.4, 36.4, 270), "C4": (9.0, 33.1, 90), "C11": (12.35, 30.6, 270), "C12": (10.75, 30.5, 270), "C13": (4.5, 22.4, 180),
-    "R14": (15.0, 34.1, 0), "R15": (18.4, 34.1, 180), "R6": (9.0, 3.2, 0), "LED1": (9.0, 1.7, 180),
+    "R14": (15.5, 34.6, 0), "R15": (18.4, 34.6, 180), "R6": (9.0, 3.2, 0), "LED1": (9.0, 1.7, 180),
 
     # camera supply: switch, boost, and the 12 V / 5 V link
     "U3": (10.0, 16.0, 90), "L1": (8.8, 10.7, 0), "D2": (16.35, 12.6, 180), "C9": (14.6, 14.9, 180),
@@ -86,16 +87,38 @@ PLACE = {
     "LED5": (47.6, 1.6, 180), "R22": (47.6, 3.1, 0),
 }
 
-# Copper that exists only on the board. Test points are bare 1.0 mm pads on the top side: name -> (net, x, y, label).
+# Copper that exists only on the board. Test points are bare 1.0 mm pads on the top side: name -> (net, x, y, printed
+# label). TP10 has no room for a label.
 TEST = {
-    "TP1": ("VBUS_F", 9.5, 41.2, "VBUS"), "TP2": ("+5V", 9.5, 38.5, "5V"), "TP3": ("GND", 8.0, 47.2, "GND"),
-    "TP4": ("+3V3", 21.2, 34.9, "3V3"), "TP5": ("CAM_5V", 7.2, 19.4, "CAM5"), "TP6": ("+12V", 19.2, 18.6, "12V"),
-    "TP7": ("GND", 20.7, 12.6, "GND"), "TP8": ("CAM_V", 10.6, 23.2, "CAMV"), "TP9": ("ETH_3V3", 35.4, 17.6, "E3V3"),
-    "TP10": ("ETH_1V0", 43.45, 6.1, "E1V0"), "TP11": ("GND", 35.4, 11.0, "GND"), "TP12": ("+3V3A", 57.4, 45.3, "3V3A"),
-    "TP13": ("+1V8", 57.6, 41.35, "1V8"), "TP14": ("GND", 63.3, 46.6, "GND"),
+    "TP1": ("VBUS_F", 9.5, 41.2, "VIN"), "TP2": ("+5V", 9.5, 38.5, "5V"), "TP3": ("GND", 16.6, 42.6, "GND"),
+    "TP4": ("+3V3", 21.2, 34.9, "3V3"), "TP5": ("CAM_5V", 7.2, 19.4, "C5V"), "TP6": ("+12V", 19.2, 18.6, "12V"),
+    "TP7": ("GND", 20.7, 12.6, "GND"), "TP8": ("CAM_V", 20.9, 21.9, "CAMV"), "TP9": ("ETH_3V3", 35.4, 17.6, "E3V3"),
+    "TP10": ("ETH_1V0", 43.45, 6.1, ""), "TP11": ("GND", 35.4, 11.0, "GND"), "TP12": ("+3V3A", 57.4, 45.3, "3V3A"),
+    "TP13": ("+1V8", 59.2, 37.5, "1V8"), "TP14": ("GND", 63.3, 46.6, "GND"),
 }
 TEST_PAD = 1.0
-FIDUCIALS = [(18.4, 6.4), (8.0, 45.0), (56.8, 48.0)]      # 1.0 mm copper, 2.0 mm mask opening
+
+# Printed text that is not a part number: text, middle x, middle y, size in mil, line width in mil, rotation.
+# Size 59 gives capitals 1.0 mm tall, the smallest height JLCPCB publishes.
+LABELS = [
+    ("5V IN>", 4.65, 49.2, 59, 6, 0), ("CAM", 36.3, 54.6, 59, 6, 0), ("<AUDIO", 57.4, 55.2, 59, 6, 0), ("TO PI USB>", 32.2, 1.6, 59, 6, 0),
+    ("G", 14.86, 33.37, 59, 6, 0), ("TX", 17.4, 33.37, 59, 6, 0), ("RX", 20.4, 33.37, 59, 6, 0), ("UART", 22.15, 30.9, 59, 6, 90),
+    ("1", 6.2, 24.3, 59, 6, 0), ("2", 6.0, 28.7, 59, 6, 0), ("39", 59.3, 24.3, 59, 6, 0), ("40", 59.3, 28.7, 59, 6, 0),
+    ("VIN", 8.7, 42.4, 59, 6, 0), ("5V", 9.5, 37.3, 59, 6, 0), ("GND", 16.6, 43.75, 59, 6, 0), ("3V3", 23.05, 35.45, 59, 6, 0),
+    ("C5V", 5.1, 19.75, 59, 6, 0), ("12V", 21.1, 18.6, 59, 6, 0), ("GND", 20.7, 11.35, 59, 6, 0), ("CAMV", 20.9, 23.05, 59, 6, 0),
+    ("E3V3", 32.9, 17.6, 59, 6, 0), ("GND", 33.3, 11.0, 59, 6, 0), ("3V3A", 55.85, 44.9, 59, 6, 90), ("1V8", 61.05, 37.5, 59, 6, 0),
+    ("GND", 61.1, 46.9, 59, 6, 0), ("5V", 9.0, 4.5, 59, 6, 0), ("CAM", 13.4, 4.5, 59, 6, 0), ("ETH", 48.55, 11.65, 59, 6, 0),
+    ("BEACON", 61.5, 6.8, 59, 6, 0), ("BTN", 50.8, 7.2, 59, 6, 0),
+    ("CAMERA SUPPLY", 29.7, 22.9, 59, 6, 0), ("FIT R12 FOR 5V", 29.7, 21.5, 59, 6, 0), ("OR R11 FOR 12V", 29.7, 20.1, 59, 6, 0),
+    ("WALK-BANS", 28.3, 13.1, 85, 9, 0), ("PACK BOARD REV A", 28.0, 9.3, 59, 6, 0), ("2026-12-22", 28.0, 7.6, 59, 6, 0),
+    ("PI ANTENNA BELOW", 28.0, 5.2, 59, 6, 0), ("KEEP METAL AWAY", 28.0, 3.7, 59, 6, 0),
+]
+LABELS_BELOW = [                                # on the underside, readable from there
+    ("THIS SIDE FACES THE PI", 32.5, 21.0, 70, 8, 0), ("J2 SOCKET SITS HERE", 32.5, 31.5, 70, 8, 0),
+    ("SOLDER IT ON THE OTHER SIDE", 32.5, 33.6, 59, 6, 0), ("PIN 1", 6.6, 22.9, 59, 6, 0),
+]
+NUMBER_AT = {"R11": (17.0, 22.0, 0), "R12": (9.0, 20.2, 0)}      # these two choose the camera voltage: keep each number beside its part
+FIDUCIALS = [(18.4, 6.4), (8.0, 45.0), (56.8, 48.0)]      # 1.0 mm copper in a bare 2.0 mm circle
 
 
 def rot(x, y, a):
@@ -282,7 +305,9 @@ def hand_tracks():
     t("+12V", 0.5, (16.8, 18.6), (19.2, 18.6))
     t("+12V", 0.2, p("R9", 1), (11.81, 20.3), (12.26, 20.75), (14.3, 20.75), (14.6, 21.05), (14.6, 21.6))
     t("CAM_V", 1.2, p("R12", 2), (12.6, 21.9))
-    t("CAM_V", 0.5, (10.6, 21.9), (10.6, 23.2))
+    t("CAM_V", 0.5, (20.9, 21.9), (21.95, 21.9))
+    t("GND", 0.5, (16.6, 42.6), (16.6, 41.5))
+    t("+1V8", 0.4, (59.2, 37.5), (59.2, 38.9), p("U5", 5))
     t("CAM_V", 1.2, (9.8, 21.9), (33.4, 21.9), layer=4)
     t("CAM_V", 0.44, (33.4, 21.9), (35.04, 23.54), (35.04, 29.7), layer=4)                      # two necks between header pins
     t("CAM_V", 0.44, (33.4, 21.9), (35.94, 21.9), (37.58, 23.54), (37.58, 28.95), (36.6, 29.93), (35.15, 29.93), layer=4)
@@ -297,7 +322,7 @@ def hand_tracks():
     return out
 
 
-HAND_VIAS = [("GND", 12.32, 47.33)] \
+HAND_VIAS = [("GND", 12.32, 47.33), ("GND", 16.6, 41.5), ("CAM_V", 21.95, 21.9)] \
     + [("+5V", x, 35.6) for x in (8.0, 9.0, 10.0, 11.0, 12.0, 13.0)] + [("+5V", x, 36.5) for x in (8.5, 9.5, 10.5)] \
     + [("CAM_V", x, 21.9) for x in (9.8, 10.6, 11.4)] + [("CAM_V", 34.25, 29.93), ("CAM_V", 35.1, 29.93), ("CAM_V", 34.67, 30.7), ("CAM_V", 12.89, 4.4)] \
     + [("GND", 6.7, y) for y in (46.3, 47.1, 47.9)] + [("GND", x, 53.3) for x in (36.05, 36.95)] + [("+5V", 61.0, 15.1), ("GND", 44.9, 9.33)] + [("GND", 29.25, 50.05)] \
@@ -314,7 +339,7 @@ AREAS = [
     ("5 V entry", "+5V", 1, [(3.6, 41.0), (5.2, 41.0), (5.2, 39.3), (10.9, 39.3), (10.9, 37.2), (13.6, 37.2), (13.6, 34.95), (7.2, 34.95), (5.6, 36.6), (3.6, 36.6)]),
     ("Camera 5 V", "CAM_5V", 1, [(3.85, 15.3), (5.9, 15.3), (5.9, 16.1), (8.2, 16.1), (8.2, 17.4), (9.5, 17.4), (9.5, 15.6), (8.1, 15.6), (8.1, 13.4), (7.55, 13.4), (7.55, 8.1), (4.85, 8.1), (4.85, 13.6), (3.85, 14.3)]),
     ("12 V", "+12V", 1, [(17.4, 11.4), (19.7, 11.4), (19.7, 22.85), (13.9, 22.85), (13.9, 21.1), (15.9, 20.5), (15.9, 15.5), (14.6, 15.5), (14.6, 14.4), (17.4, 14.4)]),
-    ("Camera supply", "CAM_V", 1, [(7.9, 21.05), (13.3, 21.05), (13.3, 23.9), (7.9, 23.9)]),
+    ("Camera supply", "CAM_V", 1, [(7.9, 21.05), (13.3, 21.05), (13.3, 22.8), (7.9, 22.8)]),
     ("Ground top", "GND", 1, FULL), ("Ground plane", "GND", 2, FULL), ("5 V plane", "+5V", 3, FULL), ("Ground bottom", "GND", 4, FULL),
 ]
 
@@ -436,6 +461,50 @@ def draw(path, scale=26, wires=True, tracks=()):
     im.save(path)
 
 
+def draw_parts(path, scale=56):
+    """The assembly drawing: every part number at its part, for the ones that are not printed on the board."""
+    import site
+    sys.path.append(site.getusersitepackages())
+    from PIL import Image, ImageDraw, ImageFont
+    left, right, low, high = 1.5, 1.5, 5.6, 1.5
+    size = (int((BOARD[0] + left + right) * scale), int((BOARD[1] + low + high) * scale))
+    image = Image.new("RGB", size, (255, 255, 255))
+    pen = ImageDraw.Draw(image)
+    spot = lambda x, y: ((x + left) * scale, (BOARD[1] + high - y) * scale)
+    font = lambda mm: ImageFont.truetype("arial.ttf", max(8, int(mm * scale)))
+
+    def area(b, **style):
+        pen.rectangle([*spot(b[0], b[3]), *spot(b[2], b[1])], **style)
+
+    pen.rounded_rectangle([*spot(0, BOARD[1]), *spot(BOARD[0], 0)], radius=3 * scale, outline=(0, 0, 0), width=4)
+    for x, y in HOLES:
+        pen.ellipse([*spot(x - 1.35, y + 1.35), *spot(x + 1.35, y - 1.35)], outline=(0, 0, 0), width=3)
+    for ref in PLACE:
+        part, b = spec.PARTS[ref], box(ref)
+        area(b, outline=(60, 60, 60) if part["fit"] else (200, 40, 40), width=3, fill=(247, 247, 243) if part["fit"] else (255, 232, 232))
+        for i, p in enumerate(pads(ref)):
+            area(pad_box(p), fill=(150, 165, 185) if p[0] == "1" and len(pads(ref)) > 2 and ref != "J1" else (222, 222, 222))
+    for ref in PLACE:
+        b = box(ref)
+        w, h = b[2] - b[0], b[3] - b[1]
+        mm = min(1.5, 0.92 * min(w, h), 1.55 * max(w, h) / len(ref))
+        text = Image.new("RGBA", (int(len(ref) * mm * scale), int(1.3 * mm * scale)), (0, 0, 0, 0))
+        ImageDraw.Draw(text).text((text.width / 2, text.height / 2), ref, fill=(0, 0, 0) if spec.PARTS[ref]["fit"] else (180, 0, 0), font=font(mm), anchor="mm")
+        if h > 1.25 * w:
+            text = text.rotate(90, expand=True)
+        x, y = spot((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        image.paste(text, (int(x - text.width / 2), int(y - text.height / 2)), text)
+    for name, (net, x, y, _) in TEST.items():
+        pen.ellipse([*spot(x - .5, y + .5), *spot(x + .5, y - .5)], fill=(255, 226, 150), outline=(0, 0, 0), width=2)
+        pen.text(spot(x, y), name[2:], fill=(0, 0, 0), font=font(.62), anchor="mm")
+    for x, y in FIDUCIALS:
+        pen.ellipse([*spot(x - 1, y + 1), *spot(x + 1, y - 1)], outline=(120, 120, 120), width=2)
+        pen.ellipse([*spot(x - .5, y + .5), *spot(x + .5, y - .5)], fill=(120, 120, 120))
+    pen.text(spot(0, -2.6), "Walk-bans pack board, rev A, top side. Red: position left empty. Blue pad: pin 1. Yellow circle: test point TP1 to TP14.", fill=(0, 0, 0), font=font(1.25), anchor="lm")
+    pen.text(spot(0, -4.3), "J2: put the socket on the underside and solder it from this side. It is not machine-placed.", fill=(0, 0, 0), font=font(1.25), anchor="lm")
+    image.quantize(24, dither=Image.Dither.NONE).save(path, optimize=True)
+
+
 def ops():
     """Everything the editor needs, in millimetres."""
     return {"board": BOARD, "holes": HOLES, "antenna": ANTENNA, "no_tracks": NO_TRACKS, "place": PLACE, "test": TEST, "test_pad": TEST_PAD, "fiducials": FIDUCIALS,
@@ -451,6 +520,8 @@ if __name__ == "__main__":
         print("  ", line)
     if "--png" in sys.argv:
         draw(sys.argv[sys.argv.index("--png") + 1])
+    if "--parts" in sys.argv:
+        draw_parts(sys.argv[sys.argv.index("--parts") + 1])
     if "--ops" in sys.argv:
         Path(sys.argv[sys.argv.index("--ops") + 1]).write_text(json.dumps(ops()), encoding="utf-8")
     sys.exit(1 if found else 0)

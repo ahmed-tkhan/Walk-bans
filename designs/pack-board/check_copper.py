@@ -5,7 +5,8 @@
     python designs/pack-board/check_copper.py --lengths       also print the length of each fast pair
 
 routes.json holds the finished copper: the routes drawn by hand in layout.py, what
-the EasyEDA autorouter added, and the ground stitching vias. Units are mm, y up.
+the EasyEDA autorouter added, and the ground stitching vias. It also holds the middle
+of each printed part number (x, y, rotation). Units are mm, y up.
 Layers are 1 (top), 2 (ground plane), 3 (5 V plane) and 4 (bottom).
 
 Checked here: copper clearance, distance to the board edge, keep-out areas, distance
