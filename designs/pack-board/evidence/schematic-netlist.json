@@ -3,7 +3,7 @@
   "BZ1": {"lcsc": "C96127", "bom": true, "pins": {"1": "+5V", "2": "BEACON_D"}},
   "C1": {"lcsc": "C1525", "bom": true, "pins": {"1": "INA_P", "2": "INA_N"}},
   "C2": {"lcsc": "C1525", "bom": true, "pins": {"1": "+3V3", "2": "GND"}},
-  "C3": {"lcsc": "C2833309", "bom": true, "pins": {"1": "+5V", "2": "GND"}},
+  "C3": {"lcsc": "C5246513", "bom": true, "pins": {"1": "+5V", "2": "GND"}},
   "C4": {"lcsc": "C19702", "bom": true, "pins": {"1": "+5V", "2": "GND"}},
   "C5": {"lcsc": "C19702", "bom": true, "pins": {"1": "+5V", "2": "GND"}},
   "C6": {"lcsc": "C45783", "bom": true, "pins": {"1": "CAM_5V", "2": "GND"}},

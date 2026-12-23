@@ -32,6 +32,19 @@
   "nets joined": "111 of 111, plus 2 plane nets",
   "problems": 0
  },
+ "assembly.py": {
+  "parts list": "58 lines, 168 parts, equal to spec.py",
+  "placement file": "171 parts, equal to layout.py",
+  "differences": 0
+ },
+ "IPC-D-356 netlist from the same export": {
+  "pins compared with spec.py": 553,
+  "differences": 0
+ },
+ "calc.py": {
+  "limits broken": 0,
+  "report": "calc.txt"
+ },
  "check_gerbers.py on a trial export": {
   "plated holes": 432,
   "narrowest copper ring, mm": 0.15,

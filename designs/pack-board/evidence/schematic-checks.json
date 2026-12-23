@@ -37,5 +37,11 @@
    "overlaps": [],
    "unchecked": []
   }
+ },
+ "schematic.py": {
+  "wrong connections": 0,
+  "four-way junctions": 0,
+  "crossing wires": 0,
+  "supply symbols pointing the wrong way": 0
  }
 }

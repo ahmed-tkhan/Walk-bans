@@ -18,7 +18,7 @@ Every LCSC number was read from its record in the EasyEDA library on 2026-12-22,
 | U1 | INA219 | INA219AIDCNR | C87469 | SOT-23-8 | Battery current and voltage, I2C 0x40 |
 | R4, R5 | 10R | 0402WGF100JTCE | C25077 | 0402 | Sense filter |
 | C1, C2 | 100nF | CL05B104KO5NNNC | C1525 | 0402 | Sense filter; U1 supply |
-| C3 | 220uF 10V | RVT220UF10V67RV0037 | C2833309 | SMD 6.3x5.4 | Bulk for amplifier and camera start-up peaks |
+| C3 | 220uF 10V | HV1A227M0605PZ | C5246513 | SMD 6.3x5.8 | Polymer bulk capacitor. Its low resistance also keeps the 5 V rail from ringing when a live cable is plugged in |
 | C4 | 10uF | CL10A106KP8NNNC | C19702 | 0603 | 5 V rail |
 | R6 | 2.2k | 0402WGF2201TCE | C25879 | 0402 | Power LED |
 | LED1 | red | KT-0603R | C2286 | 0603 | 5 V present |

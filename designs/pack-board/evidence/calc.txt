@@ -1,0 +1,142 @@
+Pack board calculations
+
+1. Current from the power bank
+------------------------------
+  Raspberry Pi (350 mA typical; peak assumed)       0.35 A    1.20 A    1.20 A
+  Camera supply (2 W camera; 1.3 A design limit)    0.45 A    0.45 A    1.30 A
+  Speaker amplifiers (0.1 W each; 1 W each)         0.21 A    0.64 A    0.64 A
+  Ethernet                                          0.09 A    0.09 A    0.09 A
+  Codec supply                                      0.01 A    0.01 A    0.02 A
+  Beacon and lights                                 0.01 A    0.06 A    0.06 A
+  Total: typical, peak, every load at its own maximum  1.11 A    2.45 A    3.30 A
+  F1 holds 4.00 A at 25 °C: 61 % used at peak, 83 % with every load at maximum
+  F1 holds 3.48 A at 40 °C: 70 % used at peak, 95 % with every load at maximum
+  F1 holds 3.16 A at 50 °C: 77 % used at peak, 104 % with every load at maximum
+  F1 holds 2.85 A at 60 °C: 86 % used at peak, 116 % with every load at maximum
+  Peak against the fuse at 60 °C                 2.45 A                     2.85 A hold
+  Peak against a 3 A power bank                  2.45 A                     3 A
+
+2. Voltage lost between the USB-C connector and the 5 V loads
+-------------------------------------------------------------
+  1.11 A: 35 to 68 mV (contacts, fuse 5 to 25 mΩ, shunt, copper from the layout solve)
+  2.45 A: 77 to 151 mV (contacts, fuse 5 to 25 mΩ, shunt, copper from the layout solve)
+  3.30 A: 104 to 203 mV (contacts, fuse 5 to 25 mΩ, shunt, copper from the layout solve)
+  Connector voltage needed at peak               4.90 V                     keeps 4.75 V at the Pi and U9, so use a short, thick cable
+  Shunt reading at the largest current           33.0 mV                    INA219 ranges are 40, 80, 160, 320 mV
+
+3. Camera supply
+----------------
+  Output 12.36 V, 11.89 to 12.85 V with every tolerance
+  U2 current limit 1.74 A, 1.31 to 2.18 A with its ±25 %
+  2 W camera               in 0.45 A, out 0.17 A (2.1 W), duty 0.62, coil peak 0.60 A, output ripple 10 mV
+    coil peak against 3.5 A saturation           0.60 A, 17 %               
+    coil current against 2.45 A heating limit    0.45 A, 18 %               
+  design limit             in 1.31 A, out 0.48 A (5.9 W), duty 0.62, coil peak 1.46 A, output ripple 30 mV
+    coil peak against 3.5 A saturation           1.46 A, 42 %               
+    coil current against 2.45 A heating limit    1.31 A, 53 %               
+  U2 at its highest limit  in 2.18 A, out 0.79 A (9.8 W), duty 0.63, coil peak 2.33 A, output ripple 50 mV
+    coil peak against 3.5 A saturation           2.33 A, 67 %               
+    coil current against 2.45 A heating limit    2.18 A, 89 %               
+  Diode D2                                       13.4 V, 0.79 A             40 V, 3 A
+  Clamp D3 stands off                            12.85 V                    13 V
+
+4. Capacitance left at the working voltage
+------------------------------------------
+  supply        volts       marked     at voltage   capacitors to ground
+  +5V            5.25     273.1 µF       235.0 µF   C3–C5, C11, C12, C15, C42, C43, C47, C48
+  CAM_5V         5.25      22.0 µF        10.3 µF   C6
+  ETH_5V         5.25       4.8 µF         2.3 µF   C53, C54
+  +12V          12.36      44.1 µF        11.1 µF   C7–C9
+  CAM_V         12.36       0.1 µF         0.1 µF   C10
+  +3V3           3.40       1.3 µF         1.0 µF   C2, C13, C19, C20
+  OSC_3V3        3.40       1.1 µF         0.8 µF   C28, C29
+  +3V3A          3.37       8.0 µF         5.7 µF   C16, C17, C21–C25
+  +1V8           1.84       2.1 µF         1.9 µF   C18, C26, C27
+  ETH_3V3        3.46       5.0 µF         3.5 µF   C55–C58
+  ETH_1V0        1.10       1.3 µF         1.3 µF   C59–C62
+  ETH_1V0U       1.10       1.1 µF         1.1 µF   C63, C64
+  U4 output capacitance                          5.2 to 8.8 µF              0.7 to 10 µF
+  U5 output capacitance                          1.7 to 2.3 µF              0.7 to 10 µF
+  Boost output: two 22 µF parts keep 11.1 µF. The datasheet's single 22 µF would keep about 5.5 µF.
+  U2 input: C5 keeps 2.8 µF, backed by C3 on the same plane. Its datasheet tests with 10 µF plus 100 µF.
+
+5. Regulators
+-------------
+  U4 headroom at the lowest 5 V                  1.28 V                     0.25 V dropout
+  U5 headroom                                    1.39 V                     0.25 V dropout
+  U4 heat                                        39 mW, +8 °C               193 °C/W
+  U5 heat                                        9 mW, +2 °C                193 °C/W
+
+6. Heat, with 60 °C air inside the case (assumed)
+-------------------------------------------------
+  U2 power switch, 1.3 A                         0.18 W, 95 °C              125 °C, 200 °C/W datasheet
+  U3 boost, 1.3 A in                             0.20 W, 92 °C              150 °C, 160 °C/W assumed, not in the datasheet
+  D2 diode                                       0.20 W, 80 °C              125 °C, 100 °C/W assumed for SMA
+  U7, U8 amplifier, worst sine level             0.70 W, 104 °C             125 °C, 62.8 °C/W TPA6211A1, same package
+  U9 Ethernet                                    0.45 W, 80 °C              125 °C, 45 °C/W assumed for this QFN
+  U6 codec                                       0.05 W, 62 °C              105 °C, 31.9 °C/W datasheet
+  U4 regulator                                   0.04 W, 68 °C              125 °C, 193.4 °C/W datasheet
+  typical  board 1.6 W + Pi 1.8 W = 3.3 W, about +22 °C inside a closed 70 x 62 x 25 mm plastic box (10 W/m²K assumed)
+  peak     board 2.9 W + Pi 6.0 W = 8.9 W, about +58 °C inside a closed 70 x 62 x 25 mm plastic box (10 W/m²K assumed)
+  So typical use fits a closed box. Long runs near peak need vents or a metal wall.
+
+7. Plugging in a live cable
+---------------------------
+  384 cases at 5.25 V: cable 0.2 to 1.5 µH, 80 to 200 mΩ in the path, C3 ±20 % and 15 to 57 mΩ, bead 1 to 2.5 µH (assumed)
+  a perfect source            +5V reaches 6.06 V, Ethernet supply 6.13 V, inrush up to 50 A for some µs
+  a USB port holding 120 µF   +5V reaches 4.49 V, Ethernet supply 4.49 V, inrush up to 43 A for some µs
+  a USB port holding 470 µF   +5V reaches 4.85 V, Ethernet supply 4.92 V, inrush up to 48 A for some µs
+  a USB-C port switching on   +5V reaches 5.39 V, Ethernet supply 5.40 V, inrush up to 10 A for some µs
+  +5V, against U2, U4, U7 and U8                 5.39 V                     6.0 V, real ports
+  Ethernet supply, against U9                    5.40 V                     5.5 V, real ports
+  No supply is a perfect source, but a stiff bench supply comes close. Switch it on after connecting, not before.
+  Why C3 is a polymer: an ordinary can of the same size (0.5 to 1.5 Ω) lets +5V reach 7.2 V on real ports, and the Ethernet supply more.
+  Static discharge: 8 kV on 150 pF is 1.2 µC, which lifts the 236 µF on +5V by 5 mV.
+  USB allows 10 µF at attach. This board has 273 µF, so a cautious power bank may refuse to start. Test with the chosen one.
+
+8. Audio
+--------
+  Microphone input high-pass 36 Hz (20 kΩ input)
+  Microphone radio filter 1.6 MHz (1000 Ω with 100 pF)
+  Microphone at 0.1 mA: 2.3 V left across it from 2.5 V bias
+  Microphone at 0.5 mA: 1.5 V left across it from 2.5 V bias
+  Microphone bias current, both at 0.5 mA        1.0 mA                     4 mA
+  Amplifier input high-pass 72 Hz
+  Amplifier at codec full scale                  1.0 W into 8 Ω, 4.0 V peak 4.4 V before clipping at 5 V (assumed 0.6 V lost)
+  Below 6.4 Ω the amplifier is outside its rating, so use 8 Ω transducers.
+
+9. Crystal and clocks
+---------------------
+  Crystal load capacitance                       18.8 pF                    20 pF crystal, 16 to 20 pF for U9, 4.5 pF stray assumed
+  Frequency pull                                 6 ppm                      Ethernet allows 50 ppm in all (5 fF motional assumed)
+  Crystal drive at 1.0 V peak to peak: 82 µW against 200 µW allowed. Measure on the first board.
+  Crystal drive at 1.8 V peak to peak: 264 µW against 200 µW allowed. Measure on the first board.
+  Bit clock 3.072 MHz = 12.288 MHz / 4 = 64 x 48 kHz
+  Boost switches near 1.0 to 1.2 MHz, above the audio band. At light load it skips pulses, so listen for whine with the camera off.
+
+10. Logic
+---------
+  I2C rise time                                  92 ns                      300 ns at 400 kHz (1.8 kΩ on the Pi, 60 pF assumed)
+  Button settles in 1.1 ms
+  Beacon switch Q1                               54 mA                      AO3400A carries amps at 3.3 V gate drive
+  Status LED from a GPIO                         1.6 mA                     16 mA
+  Enable inputs need 2.0 V (U2, U7, U8) and 1.2 V (U4). The Pi drives 3.3 V.
+
+11. Voltage and power ratings
+-----------------------------
+  Capacitors nearest their rated voltage: C5 52 %, C48 52 %, C43 52 %, C4 52 %, C3 52 %, C11 52 %, C8 51 %, C7 51 %
+  Highest capacitor voltage                      C5 5.2 of 10 V             
+  Resistors nearest their rated power: R19 51 %, R18 51 %, R13 42 %, R32 18 %, R31 18 %, R30 18 %
+  Hardest worked resistor                        R19 32 mW                  R18 and R19 only while the beacon is lit
+  U2, U4, U7, U8 supply                          5.2 of 6.0 V, 88 %         
+  U9 supply                                      5.2 of 5.5 V, 95 %         
+  U1 supply                                      3.4 of 6.0 V, 57 %         
+  U1 sense inputs                                5.2 of 26.0 V, 20 %        
+  U3 switch pin                                  13.4 of 30.0 V, 45 %       
+  U5 supply                                      3.4 of 6.0 V, 56 %         
+  U6 analog supplies                             3.4 of 3.9 V, 86 %         
+  Q1 drain                                       6.2 of 30.0 V, 21 %        
+  D4 reverse                                     5.2 of 75.0 V, 7 %         
+  F1                                             5.2 of 12.0 V, 44 %        
+
+0 limits broken

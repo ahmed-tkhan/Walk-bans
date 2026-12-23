@@ -35,7 +35,7 @@ LIB = {
     "C18164540": ("BSMD1812-400-12V", "BHFUSE", "BSMD1812-400-12V", "1812"),
     "C79272": ("SWPA6045S100MT", "Sunlord", "SWPA6045S100MT", "6x6x4.5"),
     "C304319": ("HCB1608KF-601T20", "TAI-TECH", "HCB1608KF-601T20", "0603"),
-    "C2833309": ("RVT220UF10V67RV0037", "KNSCHA", "RVT220UF10V67RV0037", "SMD 6.3x5.4"),
+    "C5246513": ("HV1A227M0605PZ", "Honor Elec", "HV1A227M0605PZ", "SMD 6.3x5.8"),
     "C601097": ("HoLR1206-1W-10mR-1%-75ppm", "Milliohm", "HoLR1206-1W-10mR-1%-75ppm", "1206"),
     # Diodes, LEDs, transistor
     "C83329": ("SMAJ5.0A_C83329", "Littelfuse", "SMAJ5.0A", "SMA"),
@@ -158,7 +158,8 @@ res("R4", "10R", "PWR", "VBUS_F", "INA_P", "Sense filter")
 res("R5", "10R", "PWR", "+5V", "INA_N", "Sense filter")
 cap("C1", "100nF", "PWR", "INA_P", "INA_N", "Sense filter")
 cap("C2", "100nF", "PWR", "+3V3", why="U1 supply")
-two("C3", "C2833309", "220uF 10V", "PWR", "+5V", "GND", "Bulk for amplifier and camera start-up peaks")
+two("C3", "C5246513", "220uF 10V", "PWR", "+5V", "GND",
+    "Polymer bulk capacitor. Its low resistance also keeps the 5 V rail from ringing when a live cable is plugged in")
 cap("C4", "10uF", "PWR", "+5V", why="5 V rail")
 res("R6", "2.2k", "PWR", "+5V", "LED_PWR", "Power LED")
 part("LED1", "C2286", "red", "PWR", {1: "LED_PWR", 2: "GND"}, "5 V present")

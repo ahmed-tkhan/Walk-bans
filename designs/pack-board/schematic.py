@@ -270,7 +270,28 @@ class Page:
         ops += [{"op": "attr", "ref": ref, "key": key, "x": x, "y": y} for ref, key, x, y in self.moved]
         ops += [{"op": "text", "x": x, "y": y, "text": words, "size": size} for x, y, words, size in self.notes]
         self.crowded = self._crowding(ops, segments, find)
+        errors += self._style(segments)
         return ops, errors
+
+    def _style(self, segments):
+        """Drawing rules that ERC does not know: junctions, crossings, and which way supplies point."""
+        bad, arms = [], defaultdict(set)
+        for a, b, _ in segments:
+            step = ((b[0] > a[0]) - (b[0] < a[0]), (b[1] > a[1]) - (b[1] < a[1]))
+            arms[a].add(step)
+            arms[b].add((-step[0], -step[1]))
+        for part in self.parts.values():
+            for x, y, dx, dy in part["pins"].values():
+                if (x, y) in arms:
+                    arms[x, y].add((-dx, -dy))
+        bad += ["four wires meet at %s" % (p,) for p, d in arms.items() if len(d) > 3]
+        self.tees = sum(len(d) == 3 for d in arms.values())
+        self.crossings = sum(g != h and _cross(a, b, c, d) for i, (a, b, g) in enumerate(segments) for c, d, h in segments[i + 1:])
+        for x, y, net, rot in self.flags:
+            arm = next(iter(arms[x, y]))
+            if net == "GND" and arm not in ((0, 1), (-1, 0)) or net != "GND" and arm != (0, -1):
+                bad.append("supply symbol %s at %s points the wrong way" % (net, (x, y)))
+        return bad
 
     def _crowding(self, ops, segments, find):
         """Labels that run into something else on the page. Cosmetic, but it makes a sheet hard to read."""
@@ -311,6 +332,15 @@ def _inside(p, a, b):
     return False
 
 
+def _cross(a, b, c, d):
+    """One wire passes straight over the other."""
+    if a[0] == b[0] and c[1] == d[1]:
+        return _inside((a[0], c[1]), a, b) and _inside((a[0], c[1]), c, d)
+    if a[1] == b[1] and c[0] == d[0]:
+        return _inside((c[0], a[1]), a, b) and _inside((c[0], a[1]), c, d)
+    return False
+
+
 def _overlap(a, b, c, d):
     if a[0] == b[0] == c[0] == d[0]:
         return max(min(a[1], b[1]), min(c[1], d[1])) < min(max(a[1], b[1]), max(c[1], d[1]))
@@ -336,12 +366,14 @@ def power():
     p.w("R3.2", (690, 765)).up((500, 765), "+5V")
     p.V("C3", 540, 725).w("C3.1", (540, 765)).gnd("C3.2")
     p.V("C4", 620, 725).w("C4.1", (620, 765)).gnd("C4.2")
+    p.text(440, 650, "C3 is a polymer type. An ordinary one lets")
+    p.text(440, 638, "+5V overshoot when a live cable is plugged in.")
     p.V("R6", 690, 725).w("R6.1", (690, 765))
     p.V("LED1", 690, 615).w("R6.2", "LED1.1").gnd("LED1.2")
 
     p.title(780, 805, "Camera output: fit R11 for 12 V or R12 for 5 V, never both")
     p.H("R11", 860, 745).H("R12", 860, 700)
-    p.w("R11.2", (1100, 745)).w("R12.2", (920, 700), (920, 745)).up((920, 745), "CAM_V")
+    p.w("R11.2", (1100, 745)).w("R12.2", (920, 700), (920, 745)).up((950, 745), "CAM_V")
     p.V("D3", 980, 705).w("D3.1", (980, 745)).gnd("D3.2")
     p.V("C10", 1040, 705).w("C10.1", (1040, 745)).gnd("C10.2")
     p.V("R13", 1100, 705).w("R13.1", (1100, 745))
@@ -434,7 +466,7 @@ def codec():
     p.title(30, 500, "Codec regulators: 3.3 V analog, then 1.8 V core")
     p.put("U4", 200, 430).w((80, 440), "U4.1").up((80, 440), "+5V")
     p.V("C15", 80, 400).w("C15.1", (80, 440)).gnd("C15.2")
-    p.put("U5", 480, 425).label_at("U5", "Designator", 450, 453).label_at("U5", "Name", 490, 382).w("U4.5", "U5.1").up((290, 440), "+3V3A")
+    p.put("U5", 480, 425).label_at("U5", "Designator", 450, 453).label_at("U5", "Name", 490, 382).w("U4.5", "U5.1").up((325, 440), "+3V3A")
     p.V("C16", 290, 400).w("C16.1", (290, 440)).gnd("C16.2")
     p.V("C17", 360, 400).w("C17.1", (360, 440)).gnd("C17.2")
     p.w("U5.3", (425, 420), (425, 440)).gnd("U5.2")
@@ -519,7 +551,7 @@ def ethernet():
         p.label_at(led, "Designator", 735, y + 20).label_at(led, "Name", 735, y - 20)
 
     p.title(30, 405, "Ethernet supply")
-    p.H("FB10", 100, 340).w((50, 340), "FB10.1").up((50, 340), "+5V").w("FB10.2", (225, 340)).up((160, 340), "ETH_5V")
+    p.H("FB10", 100, 340).w((50, 340), "FB10.1").up((50, 340), "+5V").w("FB10.2", (225, 340)).up((190, 340), "ETH_5V")
     p.V("C53", 160, 300).w("C53.1", (160, 340)).gnd("C53.2").V("C54", 225, 300).w("C54.1", (225, 340)).gnd("C54.2")
     p.bank(["C55", "C56", "C57", "C58"], 320, 310, "ETH_3V3")
     p.bank(["C59", "C60", "C61", "C62"], 580, 310, "ETH_1V0")
@@ -571,7 +603,7 @@ def main():
         count = defaultdict(int)
         for op in ops:
             count[op["op"]] += 1
-        print(page.name, dict(count), "" if not errors else "%d errors" % len(errors))
+        print(page.name, dict(count), "T-junctions %d, crossings %d" % (page.tees, page.crossings), "" if not errors else "%d errors" % len(errors))
         for e in errors[:12] + ["(cosmetic) " + c for c in page.crowded]:
             print("   ", e)
         failed |= bool(errors)
