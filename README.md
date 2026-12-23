@@ -10,7 +10,8 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | --- | --- |
 | Brief, topology, parts | Drafted. The [brief](research/pack-board/brief.md#decisions-still-open) lists five open decisions |
 | Schematic | Drawn. The netlist matches [spec.py](designs/pack-board/spec.py) and the electrical rule check is clean. [Page images](designs/pack-board/evidence/schematic/) |
-| PCB | Routed and labelled. EasyEDA's design rule check passes with no errors, and the exported copper matches the schematic. Still to do: the design checklist and production files. Pictures: [top](designs/pack-board/evidence/pcb/board-top.png), [bottom](designs/pack-board/evidence/pcb/board-bottom.png), [copper layers](designs/pack-board/evidence/pcb/layers.png), [part numbers](designs/pack-board/evidence/pcb/parts.png) |
+| PCB | Routed and labelled. EasyEDA's design rule check passes with no errors, and the exported copper matches the schematic. Still to do: the design checklist. Pictures: [top](designs/pack-board/evidence/pcb/board-top.png), [bottom](designs/pack-board/evidence/pcb/board-bottom.png), [copper layers](designs/pack-board/evidence/pcb/layers.png), [part numbers](designs/pack-board/evidence/pcb/parts.png) |
+| Production files | [Ready to upload](designs/pack-board/production/), after the steps listed there |
 | Tested on hardware | No |
 | Ordered | No |
 
@@ -23,7 +24,10 @@ This repository holds the electronics. The first board is the **pack board**, wh
 | [designs/pack-board/schematic.py](designs/pack-board/schematic.py) | Where each part and wire goes on the schematic |
 | [designs/pack-board/layout.py](designs/pack-board/layout.py) | Where each part goes on the board, the routes drawn by hand, and the placement checks |
 | [designs/pack-board/routes.json](designs/pack-board/routes.json) | The finished copper. [check_copper.py](designs/pack-board/check_copper.py) checks it without EasyEDA |
+| [designs/pack-board/calc.py](designs/pack-board/calc.py) | Electrical calculations: currents, voltages, heat, filters. [Results](designs/pack-board/evidence/calc.txt) |
 | [designs/pack-board/check_gerbers.py](designs/pack-board/check_gerbers.py) | Rebuilds the nets from the factory files and compares them with the schematic |
+| [designs/pack-board/review_layout.py](designs/pack-board/review_layout.py) | Measures planes, vias, spacing, decoupling and voltage drop on the factory files. [Results](designs/pack-board/evidence/layout-review.txt) |
+| [designs/pack-board/production/](designs/pack-board/production/) | Gerbers, parts list, part positions and order settings. [assembly.py](designs/pack-board/assembly.py) makes the two parts files |
 | [designs/pack-board/evidence/](designs/pack-board/evidence/) | Check results and page images |
 | [New Project_2026-12-22_18-10-27/](New%20Project_2026-12-22_18-10-27/) | The EasyEDA Pro project. Open the `.eprj3` file |
 

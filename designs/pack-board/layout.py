@@ -88,13 +88,14 @@ PLACE = {
 }
 
 # Copper that exists only on the board. Test points are bare 1.0 mm pads on the top side: name -> (net, x, y, printed
-# label). TP10 has no room for a label.
+# label). TP10 and TP16 have no room for a label.
 TEST = {
     "TP1": ("VBUS_F", 9.5, 41.2, "VIN"), "TP2": ("+5V", 9.5, 38.5, "5V"), "TP3": ("GND", 16.6, 42.6, "GND"),
     "TP4": ("+3V3", 21.2, 34.9, "3V3"), "TP5": ("CAM_5V", 7.2, 19.4, "C5V"), "TP6": ("+12V", 19.2, 18.6, "12V"),
     "TP7": ("GND", 20.7, 12.6, "GND"), "TP8": ("CAM_V", 20.9, 21.9, "CAMV"), "TP9": ("ETH_3V3", 35.4, 17.6, "E3V3"),
     "TP10": ("ETH_1V0", 43.45, 6.1, ""), "TP11": ("GND", 35.4, 11.0, "GND"), "TP12": ("+3V3A", 57.4, 45.3, "3V3A"),
     "TP13": ("+1V8", 59.2, 37.5, "1V8"), "TP14": ("GND", 63.3, 46.6, "GND"), "TP15": ("GND", 5.0, 21.0, "GND"),
+    "TP16": ("VBUS_IN", 9.65, 46.0, ""), "TP17": ("ETH_5V", 34.8, 16.2, "E5V"),
 }
 TEST_PAD = 1.0
 
@@ -106,7 +107,7 @@ LABELS = [
     ("1", 6.2, 24.3, 59, 6, 0), ("2", 6.0, 28.7, 59, 6, 0), ("39", 59.3, 24.3, 59, 6, 0), ("40", 59.3, 28.7, 59, 6, 0),
     ("VIN", 8.7, 42.4, 59, 6, 0), ("5V", 9.5, 37.3, 59, 6, 0), ("GND", 16.6, 43.85, 59, 6, 0), ("3V3", 23.25, 35.5, 59, 6, 0),
     ("C5V", 5.1, 19.75, 59, 6, 0), ("12V", 21.1, 18.6, 59, 6, 0), ("GND", 20.7, 11.35, 59, 6, 0), ("CAMV", 20.9, 23.15, 59, 6, 0),
-    ("E3V3", 32.9, 17.6, 59, 6, 0), ("GND", 33.3, 11.0, 59, 6, 0), ("3V3A", 55.85, 44.9, 59, 6, 90), ("1V8", 61.05, 37.5, 59, 6, 0),
+    ("E3V3", 32.9, 17.6, 59, 6, 0), ("E5V", 32.5, 16.2, 59, 6, 0), ("GND", 33.3, 11.0, 59, 6, 0), ("3V3A", 55.85, 44.9, 59, 6, 90), ("1V8", 61.05, 37.5, 59, 6, 0),
     ("GND", 61.1, 46.9, 59, 6, 0), ("GND", 3.0, 21.0, 59, 6, 0), ("5V", 9.0, 4.5, 59, 6, 0), ("CAM", 13.4, 4.5, 59, 6, 0), ("ETH", 48.55, 11.65, 59, 6, 0),
     ("BEACON", 61.5, 6.8, 59, 6, 0), ("BTN", 50.8, 7.2, 59, 6, 0),
     ("CAMERA SUPPLY", 29.7, 22.9, 59, 6, 0), ("FIT R12 FOR 5V", 29.7, 21.5, 59, 6, 0), ("OR R11 FOR 12V", 29.7, 20.1, 59, 6, 0),
@@ -116,6 +117,7 @@ LABELS = [
 LABELS_BELOW = [                                # on the underside, readable from there
     ("THIS SIDE FACES THE PI", 32.5, 21.0, 70, 8, 0), ("J2 SOCKET SITS HERE", 32.5, 31.5, 70, 8, 0),
     ("SOLDER IT ON THE OTHER SIDE", 32.5, 33.6, 59, 6, 0), ("PIN 1", 6.6, 22.9, 59, 6, 0),
+    ("JLCJLCJLCJLC", 32.5, 18.6, 59, 6, 0),     # JLCPCB prints its order number here when told to use the marked position
 ]
 NUMBER_AT = {"R11": (17.0, 22.0, 0), "R12": (9.0, 20.2, 0)}      # these two choose the camera voltage: keep each number beside its part
 FIDUCIALS = [(18.4, 6.4), (8.0, 45.0), (56.8, 48.0)]      # 1.0 mm copper in a bare 2.0 mm circle

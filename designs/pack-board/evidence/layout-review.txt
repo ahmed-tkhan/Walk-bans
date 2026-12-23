@@ -1,0 +1,151 @@
+Pack board layout review
+Measured on the exported factory files.
+
+Tracks and vias
+---------------
+  Track ends that join nothing                         0                                  0                      OK
+  Vias that join fewer than two layers                 0                                  0                      OK
+  Signal nets that form a ring                         0                                  0                      OK
+  Other nets' tracks between a small part's two pads   0                                  0                      OK
+  Vias                                                 384, all 0.60 mm with a 0.30 mm hole 0.45 / 0.2 mm or more  OK
+
+Corners in the copper
+---------------------
+  Bare corners and slots between edges of one net, where etchant can sit. Found by filling every gap under 0.2 mm.
+  L1 sharpest                                          62 degrees                         60 degrees             OK
+  under 75 degrees: 42, 75 to 90: 29
+  L2 sharpest                                          74 degrees                         60 degrees             OK
+  under 75 degrees: 1, 75 to 90: 0
+  L3 sharpest                                          180 degrees                        60 degrees             OK
+  under 75 degrees: 0, 75 to 90: 0
+  L4 sharpest                                          74 degrees                         60 degrees             OK
+  under 75 degrees: 1, 75 to 90: 0
+  What is left from 60 to 90 degrees is mostly the pour's own corners at pad reliefs.
+
+Planes
+------
+  L1 GND covers                                        52.2 % of the board, 30 pieces
+  L2 GND covers                                        82.3 % of the board, 1 piece       1 piece                OK
+  L3 +5V covers                                        76.3 % of the board, 1 piece       1 piece                OK
+  L4 GND covers                                        70.9 % of the board, 16 pieces
+  L2 largest opening away from the header              3.2 x 1.7 mm at (55.8, 39.2)
+  L3 largest opening away from the header              3.9 x 2.2 mm at (16.8, 50.2)
+  Pair tracks over an opening in the ground plane      0.18 mm, MDI1_N                    0.25 mm                OK
+  0.25 mm is the relief gap round a header ground pin.
+  Clock and data tracks over an opening, mm, apart from their own vias: I2S_BCLK 2.2, I2S_DOUT 1.1, I2S_WCLK 1.1, I2S_DIN 1.1
+  Clock, data and I2C vias to the nearest ground hole  17 vias, 7 within 1 mm, worst 2.4
+  Over 1.5 mm: SCL (55.4, 36.4) 2.4, SDA (55.3, 37.2) 2.3, COD_DIN (55.4, 34.3) 2.0, I2S_DOUT (57.9, 30.9) 1.9, SDA (32.6, 36.9) 1.8
+  Ground holes along the edge                          51, widest gap 20.0 mm at (62, 56)
+
+Ground and supply pads
+----------------------
+  Ground and supply pads with no joint                 0                                  0                      OK
+  Ground pads joined on one side only                  33, narrowest 0.30 mm at C56.2     0.25 mm                OK
+  These are pads where a drawn track of at least 0.3 mm is the joint, not a cut-off thermal spoke.
+  Narrowest joints of all: R4.1 0.20 mm, R5.1 0.20 mm, R9.1 0.20 mm, U6.18 0.20 mm, U9.1 0.21 mm, U9.13 0.21 mm, U9.16 0.21 mm, U9.23 0.21 mm
+  Ground pieces on the outer layers with no hole       0                                  0                      OK
+  Pieces with one hole: 17, with more: 29. Each piece with one hole is a pad and its own via.
+  L1 ground copper, farthest from a hole               4.3 mm, 1 % beyond 3 mm
+  L4 ground copper, farthest from a hole               4.3 mm, 1 % beyond 3 mm
+  U6 heat pad, ground vias in it                       5                                  4                      OK
+  U7 heat pad, ground vias in it                       4                                  4                      OK
+  U8 heat pad, ground vias in it                       4                                  4                      OK
+  U9 heat pad, ground vias in it                       4                                  4                      OK
+
+Poured copper
+-------------
+  L1 strips narrower than 0.2 mm                       0                                  0                      OK
+  L2 strips narrower than 0.2 mm                       0                                  0                      OK
+  L3 strips narrower than 0.2 mm                       0                                  0                      OK
+  L4 strips narrower than 0.2 mm                       0                                  0                      OK
+
+Solder mask, paste, print and test pads
+---------------------------------------
+  Vias not covered by solder mask, top                 0                                  0 outside heat pads    OK
+  Vias not covered by solder mask, bottom              0                                  0                      OK
+  Via hole to the nearest mask opening                 0.10 mm                            over 0                 OK
+  Paste on test pads or fiducials                      0                                  0                      OK
+  Surface pads without paste                           0                                  0                      OK
+  U6 heat pad, share covered with paste                66 %
+  U7 heat pad, share covered with paste                100 %
+  U8 heat pad, share covered with paste                100 %
+  U9 heat pad, share covered with paste                100 %
+  Over 80 %: ask the assembler to window the opening. The library footprint sets it, and EasyEDA does not keep a change made on the board.
+  Printed shapes nearer than 0.15 mm to a mask opening 367 of 793
+  of these, 32 nearer than 0.06 mm and 5 touching. They are part outlines from the library.
+  Test pads, closest two                               1.5 mm                             1.27 mm                OK
+  Test pads, closest to the board edge                 1.7 mm, TP14
+  Supply test pad to a ground test pad, farthest       10.0 mm, TP13                      10 mm                  OK
+  Supplies with a test pad: +12V, +1V8, +3V3, +3V3A, +5V, CAM_5V, CAM_V, ETH_1V0, ETH_3V3, ETH_5V, VBUS_F, VBUS_IN
+  Supplies without one: ETH_1V0U, MICBIAS, OSC_3V3
+
+Decoupling
+----------
+  Supply pins checked                                  25
+  Pin to its nearest capacitor, farthest               2.03 mm, U9 pin 11 to C54          about 2 mm             OK
+  U9   pin 11  ETH_5V    2.03 mm to C54, 100nF
+  U9   pin 12  ETH_1V0U  1.89 mm to C63, 100nF
+  U2   pin 5   +5V       1.80 mm to C5, 10uF
+  U9   pin 16  ETH_1V0   1.66 mm to C60, 100nF
+  U9   pin 10  ETH_3V3   1.52 mm to C56, 100nF
+  U2   pin 1   CAM_5V    1.39 mm to C6, 22uF 25V 0805
+  Capacitor ground pad to a ground hole, middle value  0.45 mm
+  Farthest: C42 2.3 mm, C47 1.3 mm, C55 1.2 mm, C29 1.2 mm, C58 1.2 mm, C38 1.2 mm, C37 1.2 mm, C36 1.2 mm
+
+Pairs, clocks and quiet nets
+----------------------------
+  USB length                                           8.9 and 8.9 mm, 0 vias             differ under 1.27 mm   OK
+  closer than 0.45 mm: ETH_1V0 0.22 mm for 1.1 mm
+  MDI0 length                                          31.6 and 32.1 mm, 0 vias           differ under 1.27 mm   OK
+  closer than 0.45 mm: ETH_5V 0.27 mm for 7.4 mm, ETH_3V3 0.33 mm for 1.5 mm, MDI1_P 0.37 mm for 0.7 mm, SDA 0.39 mm for 1.4 mm
+  MDI1 length                                          39.7 and 40.3 mm, 0 vias           differ under 1.27 mm   OK
+  closer than 0.45 mm: MDI0_N 0.37 mm for 0.7 mm, BEACON 0.41 mm for 0.1 mm
+  CAM_TX length                                        8.3 and 7.2 mm, 0 vias             differ under 1.27 mm   OK
+  closer than 0.45 mm: CAM_V 0.28 mm for 1.1 mm
+  CAM_RX length                                        4.7 and 4.2 mm, 0 vias             differ under 1.27 mm   OK
+  closer than 0.45 mm: nothing
+  Quiet net within 0.3 mm of a busy one, longest       0.0 mm                             10 mm                  OK
+  MICBIAS beside SCL: 10.6 mm, 0.38 mm apart
+  MICBIAS beside I2S_BCLK: 4.3 mm, 0.38 mm apart
+  MIC1LP beside SDA: 1.9 mm, 0.30 mm apart
+  MICR_NF beside SCL: 1.7 mm, 0.38 mm apart
+  Busy nets side by side over 4 mm: I2S_BCLK and SDA 10.0 mm, 0.25 mm apart, COD_BCLK and COD_WCLK 4.6 mm, 0.20 mm apart
+  Clock and data tracks to the board edge              4.6 mm, I2S_DOUT                   3 mm                   OK
+  Lengths: I2S_BCLK 55.9 mm, I2S_WCLK 17.3 mm, I2S_DOUT 15.1 mm, ETH_X1 8.2 mm, COD_DIN 7.7 mm, ETH_X2 5.9 mm, CAM_SW 4.6 mm, I2S_DIN 2.8 mm, MCLK 2.5 mm, COD_BCLK 2.1 mm, COD_WCLK 1.9 mm, COD_DOUT 1.8 mm, OSC_OUT 1.8 mm
+
+Voltage drop: input
+-------------------
+  USB-C to fuse, 3.30 A                                3.3 mV, 11 mW                      every pad joined       OK
+  Fuse to shunt, 3.30 A                                1.2 mV, 4 mW                       every pad joined       OK
+  Camera switch to boost, 1.31 A                       1.0 mV, 1 mW                       every pad joined       OK
+  Boost to its link, 0.46 A                            1.0 mV, 0 mW                       every pad joined       OK
+
+Voltage drop: camera
+--------------------
+  5 V link to the camera, 1.30 A                       41.5 mV, 54 mW                     every pad joined       OK
+    busiest via                                        0.46 A at (11.4, 21.9)             1 A                    OK
+  12 V link to the camera, 0.46 A                      14.7 mV, 7 mW                      every pad joined       OK
+    busiest via                                        0.20 A at (11.4, 21.9)             1 A                    OK
+
+Voltage drop: 5 V
+-----------------
+  Shunt to every 5 V load, 3.31 A                      9.2 mV, 24 mW                      every pad joined       OK
+    busiest via                                        0.79 A at (12.6, 35.5)             1 A                    OK
+
+Voltage drop: ground
+--------------------
+  Every load back to USB-C, 3.29 A                     3.7 mV, 12 mW                      every pad joined       OK
+    busiest via                                        0.58 A at (29.2, 50.0)             1 A                    OK
+
+Voltage drop: speakers
+----------------------
+  Amplifier to filter, 0.50 A                          1.6 mV, 1 mW                       every pad joined       OK
+  Speaker, left +, 0.50 A                              4.9 mV, 2 mW                       every pad joined       OK
+  Speaker, left -, 0.50 A                              4.4 mV, 2 mW                       every pad joined       OK
+  Speaker, right +, 0.50 A                             6.7 mV, 3 mW                       every pad joined       OK
+    busiest via                                        0.50 A at (42.0, 47.7)             1 A                    OK
+  Speaker, right -, 0.50 A                             7.7 mV, 4 mW                       every pad joined       OK
+    busiest via                                        0.50 A at (42.3, 52.7)             1 A                    OK
+  Boost switch node, 1.40 A                            1.7 mV, 2 mW                       every pad joined       OK
+
+0 limits broken
