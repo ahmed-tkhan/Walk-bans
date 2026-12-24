@@ -1,6 +1,6 @@
 # Glasses: architecture and interfaces
 
-Status: decided 23 December 2026, nothing built or tested yet. This page is the contract between the frame, the two boards and the software. Change it here first, then in the parts. The research behind each choice is in [notes/](notes/).
+Status: decided 23 December 2026. Frame, both circuits and the software exist on the computer, nothing is built. This page is the contract between the frame, the two boards and the software. Change it here first, then in the parts. The research behind each choice is in [notes/](notes/).
 
 ## Goal
 
@@ -36,22 +36,23 @@ Distances *s* are in mm behind the front face, along the arm. Heights are measur
 
 | s | Right arm | s | Left arm |
 | --- | --- | --- | --- |
-| 0 to 1 | Window, clear disc 10 × 1 on a ledge with an 8.6 opening | 2 to 28 | Music board, 26 × 14.4 × 0.8. Bluetooth antenna at the front end |
-| 1 to 12 | Camera, pocket 10.3 × 10.3 × 11. This end is 12.4 thick and 14.5 high, back to 10.4 from 45 | 29 to 67 | Battery pocket 38 × 15 × 8 |
+| 0 to 1 | Window, clear disc 10 × 1 on a ledge with an 8.6 opening | 5.2 to 31.2 | Music board, 26 × 14.4 × 0.8, lower front corner cut 5.8 long × 9.7 high. Bluetooth antenna at the front end |
+| 1 to 12 | Camera, pocket 10.3 × 10.3 × 11. This end is 12.4 thick and 14.5 high, back to 10.4 from 45 | 31.6 to 67.2 | Battery pocket 35.6 × 15 × 8 |
 | 16 to 66 | Camera board, 50 × 14.4 × 1.0. Chip side towards the outer wall | | |
 | 68 to 95 | Speaker chamber, speaker centre at 83 | 68 to 95 | The same, mirrored |
 | 95 to 105 | Taper to 9 high × 7 thick | 95 to 105 | The same |
 | 106 | Bend, 40° down | 106 | The same |
 
 - Hinge: the frame's visible corner is the front end of the arm. Vertical 2 mm steel pin inboard of it, at x = 61.5 from the middle. The seam between front and arm is the stop.
-- Lids on the head side, held by a hook and M1.6 screws.
+- Lids on the head side, s 17.5 to 100.2, held by a tongue and two M1.6 screws.
+- The camera looks 3.5° down and 2.5° inwards.
 - Openings in the right arm: record button on top at s = 28, USB-C underneath at s = 58, two microphone holes in the outer wall at s = 20 and s = 46, light beside the window.
-- Openings in the left arm: three buttons on top at s = 8, 15 and 22 (quieter, play, louder), a small status light on the inside.
+- Openings in the left arm: three buttons on top at s = 11.2, 18.2 and 25.2 (quieter, play, louder), a small status light on the inside.
 - Each speaker chamber: slot 14 × 1.5 in the lower inner edge, slot 16 × 2.2 in the top, sealed between front and back.
 
 ## Harness through the front
 
-A flat flexible strip lies in a groove on the back of the front, follows the brow, and bends round the hinge pins. Until it exists, six fine-strand wires use the same groove. Both boards have a 10-contact, 0.5 mm connector and solder pads.
+A flat flexible strip, at most 3.0 mm wide between the arms, lies in a groove on the back of the front, follows the brow, and bends round the hinge pins. Until it exists, six fine-strand wires use the same groove. Both boards have a 10-contact, 0.5 mm connector and solder pads.
 
 | Contact | Net | Direction | Meaning |
 | --- | --- | --- | --- |
@@ -133,6 +134,8 @@ Camera computer RV1103G1, pin numbers of the package:
 | Does the GC2053 run on the RV1103? | Same bench |
 | Do iPhones import from the drive? | Same bench, with the owner's phone |
 | Is it loud enough? | Print one speaker chamber and listen |
+| The Bluetooth module is 22.2 long, but only about 20 are left behind the cut corner of the music board | Move battery and speaker back by about 2.5 in `frame.py`, before the board is drawn |
+| No place yet for the magnet of the folding sensor | Find one in the front, or leave the sensor out |
 
 ## Steps
 
