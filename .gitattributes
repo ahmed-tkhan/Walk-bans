@@ -13,3 +13,4 @@
 # These run on Linux: a Windows line ending breaks them
 software/glasses-camera/** text eol=lf
 software/glasses-controller/** text eol=lf
+software/errand-camera/** text eol=lf

@@ -1,0 +1,12 @@
+[Unit]
+Description=Record the USB camera from power-on
+
+[Service]
+# Change "pi" if your user name is different.
+User=pi
+ExecStart=/usr/local/bin/record.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

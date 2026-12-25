@@ -4,6 +4,10 @@ Glasses that look like a Wayfarer, record video at the press of a button and pla
 
 ![The frame, drawn by computer](designs/glasses-frame/pictures/1-look.png)
 
+## New direction, 24 December 2026
+
+The aim is now about 4 hours of video of errands and cleaning, with a wire to a belt pack and no sound. See the [new plan](research/errand-camera/plan.md). The text below describes the earlier self-contained version.
+
 ## Status
 
 Designed on a computer. Nothing has been built, ordered or worn yet.
